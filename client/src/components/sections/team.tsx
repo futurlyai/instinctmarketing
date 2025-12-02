@@ -2,27 +2,32 @@ import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import man from "@assets/stock_images/confident_business_m_7a0bc3d2.jpg";
 import woman from "@assets/stock_images/creative_business_wo_03952674.jpg";
+import { EditableText, EditableImage } from "@/components/editor/editable";
 
 const team = [
   {
-    name: "Bill Broadbent",
-    role: "CEO & Founder",
-    image: man,
+    id: "member-1",
+    defaultName: "Bill Broadbent",
+    defaultRole: "CEO & Founder",
+    defaultImage: man,
   },
   {
-    name: "Alice Johnson",
-    role: "Chief Strategist",
-    image: woman,
+    id: "member-2",
+    defaultName: "Alice Johnson",
+    defaultRole: "Chief Strategist",
+    defaultImage: woman,
   },
   {
-    name: "Sarah Lee",
-    role: "Client Success",
-    image: null, // Placeholder
+    id: "member-3",
+    defaultName: "Sarah Lee",
+    defaultRole: "Client Success",
+    defaultImage: "", // Placeholder
   },
   {
-    name: "James Wilson",
-    role: "Tech Lead",
-    image: null, // Placeholder
+    id: "member-4",
+    defaultName: "James Wilson",
+    defaultRole: "Tech Lead",
+    defaultImage: "", // Placeholder
   }
 ];
 
@@ -32,11 +37,11 @@ export function Team() {
       <div className="container px-6 mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-white">
-            THE <span className="text-primary">ARCHITECTS</span>
+            <EditableText id="team-title" defaultContent='THE <span class="text-primary">ARCHITECTS</span>' />
           </h2>
-          <p className="text-muted-foreground">
-            Visionaries driving the next evolution of marketing.
-          </p>
+          <div className="text-muted-foreground">
+            <EditableText id="team-subtitle" defaultContent="Visionaries driving the next evolution of marketing." />
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -51,35 +56,38 @@ export function Team() {
             >
               {/* Image Frame */}
               <div className="aspect-[3/4] bg-card border border-white/10 relative overflow-hidden">
-                {member.image ? (
-                  <img
-                    src={member.image}
-                    alt={member.name}
+                {member.defaultImage ? (
+                  <EditableImage
+                    id={`${member.id}-image`}
+                    src={member.defaultImage}
+                    alt={member.defaultName}
                     className="w-full h-full object-cover filter sepia-[20%] contrast-125 group-hover:sepia-0 transition-all duration-500"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition-colors">
-                    <div className="text-center">
-                      <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mx-auto mb-2">
-                        <Plus className="w-6 h-6 text-muted-foreground" />
-                      </div>
-                      <span className="text-xs text-muted-foreground uppercase tracking-widest">Upload Photo</span>
-                    </div>
-                  </div>
+                   <EditableImage
+                    id={`${member.id}-image`}
+                    src=""
+                    alt={member.defaultName}
+                    className="w-full h-full object-cover bg-white/5"
+                  />
                 )}
                 
                 {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80 pointer-events-none" />
                 
                 {/* Hover Border Effect */}
-                <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary/50 transition-colors duration-300" />
+                <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary/50 transition-colors duration-300 pointer-events-none" />
               </div>
 
               {/* Content */}
               <div className="absolute bottom-0 left-0 w-full p-6">
                 <div className="border-l-2 border-secondary pl-4">
-                  <h3 className="font-display font-bold text-xl text-white uppercase tracking-wide">{member.name}</h3>
-                  <p className="text-primary font-mono text-sm">{member.role}</p>
+                  <h3 className="font-display font-bold text-xl text-white uppercase tracking-wide">
+                    <EditableText id={`${member.id}-name`} defaultContent={member.defaultName} />
+                  </h3>
+                  <div className="text-primary font-mono text-sm">
+                    <EditableText id={`${member.id}-role`} defaultContent={member.defaultRole} />
+                  </div>
                 </div>
               </div>
             </motion.div>
