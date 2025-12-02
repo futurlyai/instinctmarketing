@@ -8,9 +8,9 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
-    { href: "#solutions", label: "Protocols" },
-    { href: "#vision", label: "Vision" },
-    { href: "#team", label: "Agents" },
+    { href: "/#solutions", label: "Protocols" },
+    { href: "/#vision", label: "Vision" },
+    { href: "/about", label: "About Us" },
   ];
 
   return (

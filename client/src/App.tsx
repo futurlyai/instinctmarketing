@@ -7,11 +7,13 @@ import { EditorProvider } from "@/components/editor/editor-context";
 import { EditorControls } from "@/components/editor/editor-controls";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import About from "@/pages/about";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/about" component={About} />
       <Route component={NotFound} />
     </Switch>
   );
