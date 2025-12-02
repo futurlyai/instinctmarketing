@@ -24,10 +24,14 @@ export function Hero() {
           </div>
           
           <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold leading-none mb-6 text-white tracking-tight">
-            <EditableText id="hero-title-1" defaultContent="INSTINCT" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x">
-              <EditableText id="hero-title-2" defaultContent="MARKETING" />
-            </span>
+            <EditableText id="hero-title-1" defaultContent="INSTINCT" as="span" />
+            <br />
+            <EditableText 
+              id="hero-title-2" 
+              defaultContent="MARKETING" 
+              as="span"
+              className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x caret-white"
+            />
           </h1>
           
           <div className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-xl border-l-2 border-secondary/50 pl-6">
