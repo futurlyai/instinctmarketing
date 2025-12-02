@@ -11,11 +11,11 @@ import agent4 from "@assets/stock_images/futuristic_robot_por_45b8d164.jpg";
 const agents = [
   {
     id: "agent-1",
-    name: "NEXUS",
-    role: "Lead Architect",
-    desc: "Orchestrates multi-channel acquisition funnels with predictive modeling.",
+    name: "AdVenger",
+    role: "Paid Ads Strategist",
+    desc: "Builds, optimizes, and scales Google, Meta, and YouTube campaigns for maximum ROI.",
     image: agent1,
-    specs: ["Conversion Optimization", "Funnel Logic", "Behavior Analysis"]
+    specs: ["Campaign Scaling", "ROI Maximization", "Multi-Channel Optimization"]
   },
   {
     id: "agent-2",
