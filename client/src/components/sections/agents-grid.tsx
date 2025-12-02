@@ -9,6 +9,7 @@ import agent3 from "@assets/stock_images/futuristic_robot_por_0d4080d2.jpg";
 import agent4 from "@assets/stock_images/futuristic_robot_por_45b8d164.jpg";
 import agent5 from "@assets/stock_images/futuristic_robot_ana_8ea6be56.jpg";
 import agent6 from "@assets/stock_images/cyborg_connecting_di_34a3ff10.jpg";
+import agent7 from "@assets/stock_images/futuristic_cyberneti_743ebc12.jpg";
 
 const agents = [
   {
@@ -29,11 +30,11 @@ const agents = [
   },
   {
     id: "agent-3",
-    name: "SERPIENT",
-    role: "SERP Monitoring Agent",
-    desc: "Tracks keyword movements, competitor shifts, and algorithm trends in real time.",
+    name: "CIPHER",
+    role: "SEO Specialist",
+    desc: "Analyzes search algorithms to secure dominant organic positioning.",
     image: agent3,
-    specs: ["Keyword Topology", "Competitor Shifts", "Algorithm Trends"]
+    specs: ["Keyword Topology", "SERP Domination", "Content Structure"]
   },
   {
     id: "agent-4",
@@ -58,6 +59,14 @@ const agents = [
     desc: "Builds sequences, follow-up systems, triggers, routing, and logic flows.",
     image: agent6,
     specs: ["Sequence Building", "Logic Routing", "Trigger Systems"]
+  },
+  {
+    id: "agent-7",
+    name: "SERPIENT",
+    role: "SERP Monitoring Agent",
+    desc: "Tracks keyword movements, competitor shifts, and algorithm trends in real time.",
+    image: agent7,
+    specs: ["Keyword Topology", "Competitor Shifts", "Algorithm Trends"]
   }
 ];
 
