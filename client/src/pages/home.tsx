@@ -1,0 +1,23 @@
+import { Navbar } from "@/components/layout/navbar";
+import { Hero } from "@/components/sections/hero";
+import { Services } from "@/components/sections/services";
+import { Vision } from "@/components/sections/vision";
+import { Testimonials } from "@/components/sections/testimonials";
+import { Team } from "@/components/sections/team";
+import { Contact } from "@/components/sections/contact";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-white">
+      <Navbar />
+      <main>
+        <Hero />
+        <Services />
+        <Vision />
+        <Team />
+        <Testimonials />
+        <Contact />
+      </main>
+    </div>
+  );
+}
