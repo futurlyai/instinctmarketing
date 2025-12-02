@@ -90,8 +90,6 @@ export function Team() {
                     <EditableText id={`${member.id}-role`} defaultContent={member.defaultRole} />
                   </div>
                   
-                  <div className="w-12 h-1 bg-secondary mb-6" />
-                  
                   <div className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
                     <EditableText id={`${member.id}-bio`} defaultContent={member.defaultBio} />
                   </div>
