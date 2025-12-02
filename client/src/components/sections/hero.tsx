@@ -1,83 +1,95 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Users, BrainCircuit } from "lucide-react";
+import { ArrowRight, Users, BrainCircuit, Sparkles } from "lucide-react";
 import stockTeam from "@assets/stock_images/diverse_professional_de416f6c.jpg";
 
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+      {/* Ambient Glows */}
+      <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
+      <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
+
+      <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
         
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-wide uppercase mb-6">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Human Expertise + AI Power
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-display tracking-widest uppercase mb-6 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+            <Sparkles className="w-4 h-4" />
+            Next-Gen Marketing
           </div>
           
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 text-white">
-            Unleash the Power of <span className="text-gradient">AI</span> with Human Insight.
+          <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold leading-none mb-6 text-white tracking-tight">
+            INSTINCT <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x">
+              MARKETING
+            </span>
           </h1>
           
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl">
-            We blend decades of marketing leadership with cutting-edge AI custom agents. 
-            Transform your business with our human-AI hybrid approach that ensures no lead slips through the cracks.
+          <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-xl border-l-2 border-secondary/50 pl-6">
+            The fusion of <span className="text-white font-semibold">Human Strategy</span> and <span className="text-primary font-semibold">AI Precision</span>. 
+            We build the future of lead generation.
           </p>
           
           <div className="flex flex-wrap gap-4">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground h-14 px-8 text-base rounded-md">
-              Start Your Transformation
+            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white h-16 px-10 text-lg rounded-none skew-x-[-10deg] transition-all hover:skew-x-0 shadow-[0_0_20px_rgba(249,115,22,0.4)]">
+              <span className="skew-x-[10deg] group-hover:skew-x-0 flex items-center gap-2">
+                Start Transformation <ArrowRight className="w-5 h-5" />
+              </span>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 px-8 text-base border-white/10 hover:bg-white/5 rounded-md">
-              Explore Solutions
+            <Button variant="outline" size="lg" className="h-16 px-10 text-lg border-primary/30 text-primary hover:bg-primary/10 rounded-none skew-x-[-10deg] transition-all hover:skew-x-0">
+              <span className="skew-x-[10deg]">Explore Tech</span>
             </Button>
           </div>
 
-          <div className="mt-12 flex items-center gap-8 text-sm text-muted-foreground font-medium">
-            <div className="flex items-center gap-2">
-              <BrainCircuit className="w-5 h-5 text-primary" />
-              <span>100+ Custom Agents</span>
+          <div className="mt-16 grid grid-cols-2 gap-8 border-t border-white/10 pt-8">
+            <div>
+              <div className="text-4xl font-display font-bold text-white mb-1">100+</div>
+              <div className="text-sm text-muted-foreground uppercase tracking-wider">AI Agents Deployed</div>
             </div>
-            <div className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-accent" />
-              <span>Dedicated Experts</span>
+            <div>
+              <div className="text-4xl font-display font-bold text-white mb-1">312%</div>
+              <div className="text-sm text-muted-foreground uppercase tracking-wider">Avg. ROI Increase</div>
             </div>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative"
         >
-          {/* Image Container with Modern Shape */}
-          <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent z-10 mix-blend-overlay" />
-            <img
-              src={stockTeam}
-              alt="Instinct Marketing Team"
-              className="w-full h-auto object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
-            />
+          {/* Main Hero Image Frame */}
+          <div className="relative z-20">
+            {/* Futuristic Border Frame */}
+            <div className="absolute -inset-4 border border-primary/30 opacity-50 clip-path-polygon" />
+            <div className="absolute -inset-4 border border-secondary/30 opacity-30 rotate-1 clip-path-polygon" />
             
-            {/* Floating UI Element */}
-            <div className="absolute bottom-6 left-6 right-6 bg-background/90 backdrop-blur-md p-4 rounded-lg border border-white/10 z-20 shadow-lg">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold text-white">Lead Conversion</span>
-                <span className="text-green-400 text-sm font-bold">+312%</span>
+            <div className="relative aspect-[4/3] overflow-hidden bg-card border border-white/10 shadow-2xl clip-path-slant">
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/40 to-transparent z-10 mix-blend-overlay" />
+              <img
+                src={stockTeam}
+                alt="Instinct Marketing Team"
+                className="w-full h-full object-cover"
+              />
+              
+              {/* HUD Overlay Elements */}
+              <div className="absolute top-4 left-4 z-20 flex gap-2">
+                <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                <div className="w-2 h-2 bg-yellow-500 rounded-full" />
+                <div className="w-2 h-2 bg-green-500 rounded-full" />
               </div>
-              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-primary w-[75%]" />
+              
+              <div className="absolute bottom-0 right-0 bg-background/90 backdrop-blur border-t border-l border-primary/30 p-6 z-20">
+                <div className="text-xs text-primary font-mono mb-1">SYSTEM STATUS</div>
+                <div className="text-lg font-display font-bold text-white tracking-widest">OPTIMIZED</div>
               </div>
             </div>
           </div>
-          
-          {/* Decorative background element */}
-          <div className="absolute -z-10 top-10 -right-10 w-full h-full border border-primary/20 rounded-2xl" />
         </motion.div>
 
       </div>

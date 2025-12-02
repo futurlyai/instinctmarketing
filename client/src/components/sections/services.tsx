@@ -4,38 +4,38 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 
 const services = [
   {
-    title: "Human-AI Hybrid Strategy",
-    description: "Our dedicated human experts translate AI insights into actionable strategies for success, ensuring technology serves your business goals.",
+    title: "Hybrid Intelligence",
+    description: "Merging top-tier human strategy with autonomous AI agents.",
     icon: Users,
-    color: "text-accent",
+    color: "text-secondary", // Orange
   },
   {
     title: "Search Wisdom",
-    description: "Guaranteed results for every advertising investment. We develop customized solutions to achieve high-quality visitors and leads.",
+    description: "Guaranteed traffic and lead targets powered by predictive algorithms.",
     icon: Search,
-    color: "text-primary",
+    color: "text-primary", // Blue
   },
   {
-    title: "PredictNet Response+Plus",
-    description: "Harness predictive analytics to foresee market trends. Lead nurturing that converts prospects into loyal customers automatically.",
+    title: "PredictNet AI",
+    description: "Neural networks that forecast market trends before they happen.",
     icon: Brain,
     color: "text-purple-400",
   },
   {
     title: "Zero-Risk Onboarding",
-    description: "Experience a hassle-free onboarding process that integrates our systems in under 30 days with zero operational risk.",
+    description: "Seamless 30-day integration protocol. Full system sync.",
     icon: ShieldCheck,
     color: "text-emerald-400",
   },
   {
-    title: "Campaign Management",
-    description: "Seamlessly blend AI capabilities with human creativity. Our experts ensure every campaign resonates with your target audience.",
+    title: "Campaign Ops",
+    description: "Automated execution with human creative oversight.",
     icon: Target,
     color: "text-orange-400",
   },
   {
-    title: "Data-Driven Optimization",
-    description: "Continuous optimization for maximum ROI. Real-time analysis allows for immediate decision-making and pivots.",
+    title: "Real-Time Data",
+    description: "Live dashboards and instant pivot capabilities.",
     icon: BarChart3,
     color: "text-blue-400",
   },
@@ -43,15 +43,21 @@ const services = [
 
 export function Services() {
   return (
-    <section id="solutions" className="py-24 bg-card/30 relative">
+    <section id="solutions" className="py-24 relative">
       <div className="container px-6 mx-auto">
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-white">
-            Custom Solutions, <span className="text-gradient-gold">Powered by People & AI</span>
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            We don't just give you tools; we give you a partnership. Our innovative solutions empower you to harness AI's full potential with expert human guidance.
-          </p>
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-white/10 pb-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-white">
+              SYSTEM <span className="text-secondary">CAPABILITIES</span>
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-xl">
+              Deploying advanced marketing protocols to accelerate business growth.
+            </p>
+          </div>
+          <div className="hidden md:block text-right">
+             <div className="text-xs font-mono text-primary mb-1">SYSTEM VERSION</div>
+             <div className="text-xl font-display font-bold">v2.5.0-LIVE</div>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -63,17 +69,21 @@ export function Services() {
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="glass-card hover:border-primary/30 transition-all duration-300 h-full group bg-card/50">
+              <Card className="glass-card h-full group hover:-translate-y-1 transition-transform duration-300 bg-transparent">
                 <CardHeader>
-                  <div className={`w-10 h-10 rounded-md bg-background/50 flex items-center justify-center mb-2 border border-white/5 ${service.color}`}>
-                    <service.icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between mb-4">
+                    <div className={`p-3 rounded-none border border-white/10 bg-white/5 ${service.color}`}>
+                      <service.icon className="w-6 h-6" />
+                    </div>
+                    <div className="h-[1px] flex-1 bg-white/10 mx-4 group-hover:bg-primary/50 transition-colors" />
+                    <div className="w-2 h-2 bg-white/20 rounded-full group-hover:bg-primary transition-colors" />
                   </div>
-                  <CardTitle className="font-display text-xl text-white group-hover:text-primary transition-colors">
+                  <CardTitle className="font-display text-2xl text-white uppercase tracking-wide">
                     {service.title}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-base text-muted-foreground leading-relaxed">
+                  <CardDescription className="text-base text-muted-foreground/80">
                     {service.description}
                   </CardDescription>
                 </CardContent>

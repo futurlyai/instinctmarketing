@@ -1,25 +1,30 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, Zap } from "lucide-react";
 import { useState } from "react";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
-    { href: "#solutions", label: "Solutions" },
-    { href: "#vision", label: "Our Vision" },
-    { href: "#team", label: "Team" },
+    { href: "#solutions", label: "Protocols" },
+    { href: "#vision", label: "Vision" },
+    { href: "#team", label: "Agents" },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/5">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
         <Link href="/">
-          <div className="text-2xl font-display font-bold tracking-tight text-foreground flex items-center gap-2 cursor-pointer">
-            <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-bold">I</div>
-            <span>INSTINCT</span>
+          <div className="flex items-center gap-2 cursor-pointer group">
+            <div className="w-10 h-10 bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center skew-x-[-10deg] shadow-lg shadow-primary/20">
+              <Zap className="w-6 h-6 text-white skew-x-[10deg]" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-display font-bold text-2xl leading-none text-white tracking-wider">INSTINCT</span>
+              <span className="text-[10px] font-mono text-primary tracking-[0.2em] uppercase group-hover:text-secondary transition-colors">Marketing Systems</span>
+            </div>
           </div>
         </Link>
 
@@ -29,19 +34,19 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+              className="text-sm font-mono text-muted-foreground hover:text-white hover:text-glow-blue transition-all uppercase tracking-wider"
             >
               {link.label}
             </a>
           ))}
-          <Button variant="default" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-md px-5 font-medium">
-            Get Started <ArrowRight className="ml-2 w-4 h-4" />
+          <Button variant="default" className="bg-secondary hover:bg-secondary/90 text-white rounded-none skew-x-[-10deg] px-6 font-display font-bold tracking-wide">
+            <span className="skew-x-[10deg]">INITIATE</span>
           </Button>
         </div>
 
         {/* Mobile Nav Toggle */}
         <button
-          className="md:hidden text-foreground"
+          className="md:hidden text-white"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X /> : <Menu />}
@@ -59,14 +64,14 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-lg font-medium text-foreground hover:text-primary"
+              className="text-lg font-display font-bold text-white uppercase tracking-widest hover:text-primary"
               onClick={() => setIsOpen(false)}
             >
               {link.label}
             </a>
           ))}
-          <Button className="w-full bg-primary text-primary-foreground rounded-md">
-            Get Started
+          <Button className="w-full bg-secondary text-white rounded-none font-bold">
+            INITIATE
           </Button>
         </motion.div>
       )}

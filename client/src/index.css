@@ -25,7 +25,8 @@
   --color-ring: hsl(var(--ring));
   
   --font-sans: 'Inter', sans-serif;
-  --font-display: 'Outfit', sans-serif;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
   
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -33,58 +34,60 @@
 }
 
 :root {
-  /* Modern Enterprise Dark Theme - Navy & Slate */
-  --background: 222 47% 11%; /* Deep Navy */
+  /* Futuristic Dark Theme - Deep Space Blue & Neon Orange */
+  --background: 220 40% 8%; /* Darker Deep Blue */
   --foreground: 210 40% 98%;
   
-  --card: 217 33% 17%; /* Lighter Slate */
+  --card: 220 35% 11%; /* Slightly lighter blue for cards */
   --card-foreground: 210 40% 98%;
  
-  --popover: 222 47% 11%;
+  --popover: 220 40% 8%;
   --popover-foreground: 210 40% 98%;
  
-  --primary: 217 91% 60%; /* Bright Tech Blue */
-  --primary-foreground: 222 47% 11%;
+  /* Electric Blue */
+  --primary: 210 100% 50%; 
+  --primary-foreground: 210 40% 98%;
  
-  --secondary: 215 25% 27%; /* Muted Slate Blue */
+  /* Neon Orange */
+  --secondary: 25 95% 55%; 
   --secondary-foreground: 210 40% 98%;
  
-  --muted: 217 33% 17%;
+  --muted: 220 30% 15%;
   --muted-foreground: 215 20% 65%;
  
-  --accent: 26 90% 60%; /* Warm Orange/Gold for Human Element */
-  --accent-foreground: 222 47% 11%;
+  --accent: 25 95% 55%; /* Orange Accent */
+  --accent-foreground: 210 40% 98%;
  
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
  
-  --border: 217 33% 20%;
-  --input: 217 33% 20%;
-  --ring: 217 91% 60%;
+  --border: 215 30% 18%;
+  --input: 215 30% 18%;
+  --ring: 210 100% 50%;
   
-  --radius: 0.25rem; /* Sharper, more professional corners */
+  --radius: 0.25rem;
 }
 
 .dark {
-  --background: 222 47% 11%;
+  --background: 220 40% 8%;
   --foreground: 210 40% 98%;
-  --card: 217 33% 17%;
+  --card: 220 35% 11%;
   --card-foreground: 210 40% 98%;
-  --popover: 222 47% 11%;
+  --popover: 220 40% 8%;
   --popover-foreground: 210 40% 98%;
-  --primary: 217 91% 60%;
-  --primary-foreground: 222 47% 11%;
-  --secondary: 215 25% 27%;
+  --primary: 210 100% 50%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 25 95% 55%;
   --secondary-foreground: 210 40% 98%;
-  --muted: 217 33% 17%;
+  --muted: 220 30% 15%;
   --muted-foreground: 215 20% 65%;
-  --accent: 26 90% 60%;
-  --accent-foreground: 222 47% 11%;
+  --accent: 25 95% 55%;
+  --accent-foreground: 210 40% 98%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
-  --border: 217 33% 20%;
-  --input: 217 33% 20%;
-  --ring: 217 91% 60%;
+  --border: 215 30% 18%;
+  --input: 215 30% 18%;
+  --ring: 210 100% 50%;
 }
 
 @layer base {
@@ -93,33 +96,43 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    /* Subtle grid pattern instead of space */
+    /* Futuristic Grid Background */
     background-image: 
-      linear-gradient(to right, hsl(var(--border) / 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.1) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-attachment: fixed;
   }
 }
 
 @layer utilities {
   .glass-card {
-    background: hsl(var(--card) / 0.7);
-    backdrop-filter: blur(12px);
-    border: 1px solid hsl(var(--border));
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.7));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(56, 189, 248, 0.2); /* Blue glow border */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   }
+  
   .glass-nav {
-    background: hsl(var(--background) / 0.9);
+    background: rgba(10, 15, 30, 0.8);
     backdrop-filter: blur(16px);
-    border-bottom: 1px solid hsl(var(--border));
+    border-bottom: 1px solid rgba(56, 189, 248, 0.1);
   }
-  .text-gradient {
-    background: linear-gradient(to right, hsl(var(--primary)), #60a5fa);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  
+  .text-glow-blue {
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
   }
-  .text-gradient-gold {
-    background: linear-gradient(to right, hsl(var(--accent)), #fcd34d);
+  
+  .text-glow-orange {
+    text-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+  }
+  
+  .neon-border {
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3), inset 0 0 5px rgba(56, 189, 248, 0.1);
+  }
+  
+  .hero-text-gradient {
+    background: linear-gradient(to right, #38bdf8, #f97316);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
