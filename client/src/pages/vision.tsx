@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/layout/navbar";
 import { Vision as VisionSection } from "@/components/sections/vision";
+import { Capabilities } from "@/components/sections/capabilities";
 import { Contact } from "@/components/sections/contact";
 
 export default function Vision() {
@@ -15,6 +16,7 @@ export default function Vision() {
             Shaping the future where technology and human ingenuity converge.
           </p>
         </div>
+        <Capabilities />
         <VisionSection />
         <Contact />
       </main>
