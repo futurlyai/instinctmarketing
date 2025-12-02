@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/hero";
 import { Power } from "@/components/sections/power";
 import { Services } from "@/components/sections/services";
 import { Vision } from "@/components/sections/vision";
+import { Journey } from "@/components/sections/journey";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Team } from "@/components/sections/team";
 import { Contact } from "@/components/sections/contact";
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <Power />
         <Services />
+        <Journey />
         <Vision />
         <Testimonials />
         <Contact />
