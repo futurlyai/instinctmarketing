@@ -27,11 +27,11 @@ const agents = [
   },
   {
     id: "agent-3",
-    name: "CIPHER",
-    role: "SEO Specialist",
-    desc: "Analyzes search algorithms to secure dominant organic positioning.",
+    name: "SERPIENT",
+    role: "SERP Monitoring Agent",
+    desc: "Tracks keyword movements, competitor shifts, and algorithm trends in real time.",
     image: agent3,
-    specs: ["Keyword Topology", "SERP Domination", "Content Structure"]
+    specs: ["Keyword Topology", "Competitor Shifts", "Algorithm Trends"]
   },
   {
     id: "agent-4",
