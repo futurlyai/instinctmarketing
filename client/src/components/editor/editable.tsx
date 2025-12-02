@@ -31,7 +31,7 @@ export function EditableText({ id, defaultContent, className, as: Component = "d
     <Component
       className={cn(
         className,
-        "outline-dashed outline-2 outline-primary/50 hover:outline-primary p-1 rounded bg-black/20 cursor-text min-w-[20px] min-h-[20px]"
+        "outline-dashed outline-2 outline-primary/50 hover:outline-primary p-1 rounded hover:bg-white/5 cursor-text min-w-[20px] min-h-[20px]"
       )}
       contentEditable
       suppressContentEditableWarning
