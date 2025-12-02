@@ -17,7 +17,6 @@ export default function About() {
           </p>
         </div>
         <Team />
-        <Vision />
         <Contact />
       </main>
     </div>
