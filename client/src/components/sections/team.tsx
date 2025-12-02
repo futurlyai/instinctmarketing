@@ -58,48 +58,48 @@ export function Team() {
               viewport={{ once: true }}
               className="group relative h-full"
             >
-              {/* Image Frame */}
-              <div className="aspect-[3/4] bg-card border border-white/10 relative overflow-hidden mb-4">
-                {member.defaultImage ? (
-                  <EditableImage
-                    id={`${member.id}-image`}
-                    src={member.defaultImage}
-                    alt={member.defaultName}
-                    className="w-full h-full object-cover filter sepia-[20%] contrast-125 group-hover:sepia-0 transition-all duration-500"
-                  />
-                ) : (
-                   <EditableImage
-                    id={`${member.id}-image`}
-                    src=""
-                    alt={member.defaultName}
-                    className="w-full h-full object-cover bg-white/5"
-                  />
-                )}
-                
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80 pointer-events-none" />
-                
-                {/* Hover Border Effect */}
-                <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary/50 transition-colors duration-300 pointer-events-none" />
-                
-                {/* Floating Name/Role on Image */}
-                 <div className="absolute bottom-0 left-0 w-full p-6">
-                  <div className="border-l-2 border-secondary pl-4">
-                    <h3 className="font-display font-bold text-xl text-white uppercase tracking-wide">
-                      <EditableText id={`${member.id}-name`} defaultContent={member.defaultName} />
-                    </h3>
-                    <div className="text-primary font-mono text-sm">
-                      <EditableText id={`${member.id}-role`} defaultContent={member.defaultRole} />
+              {/* Card Container */}
+              <div className="h-full bg-card/40 border border-white/10 rounded-xl overflow-hidden hover:border-primary/50 transition-colors duration-300 flex flex-col">
+                {/* Image Frame */}
+                <div className="aspect-[3/4] relative overflow-hidden bg-card">
+                  {member.defaultImage ? (
+                    <EditableImage
+                      id={`${member.id}-image`}
+                      src={member.defaultImage}
+                      alt={member.defaultName}
+                      className="w-full h-full object-cover filter sepia-[20%] contrast-125 group-hover:sepia-0 transition-all duration-500"
+                    />
+                  ) : (
+                     <EditableImage
+                      id={`${member.id}-image`}
+                      src=""
+                      alt={member.defaultName}
+                      className="w-full h-full object-cover bg-white/5"
+                    />
+                  )}
+                  
+                  {/* Overlay Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-transparent to-transparent opacity-90 pointer-events-none" />
+                  
+                  {/* Floating Name/Role on Image */}
+                   <div className="absolute bottom-0 left-0 w-full p-6">
+                    <div className="border-l-2 border-secondary pl-4">
+                      <h3 className="font-display font-bold text-xl text-white uppercase tracking-wide">
+                        <EditableText id={`${member.id}-name`} defaultContent={member.defaultName} />
+                      </h3>
+                      <div className="text-primary font-mono text-sm">
+                        <EditableText id={`${member.id}-role`} defaultContent={member.defaultRole} />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Bio Section Below */}
-              <div className="p-2">
-                 <div className="text-sm text-muted-foreground leading-relaxed border-t border-white/10 pt-4">
-                    <EditableText id={`${member.id}-bio`} defaultContent={member.defaultBio} />
-                 </div>
+                {/* Bio Section */}
+                <div className="p-6 flex-grow bg-black/20">
+                   <div className="text-base text-gray-200 leading-relaxed [&_*]:!text-gray-200">
+                      <EditableText id={`${member.id}-bio`} defaultContent={member.defaultBio} />
+                   </div>
+                </div>
               </div>
             </motion.div>
           ))}
