@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/layout/navbar";
 import { Team } from "@/components/sections/team";
-import { Vision } from "@/components/sections/vision";
 import { Contact } from "@/components/sections/contact";
 
 export default function About() {

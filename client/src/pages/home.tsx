@@ -15,6 +15,7 @@ export default function Home() {
         <Hero />
         <Power />
         <Services />
+        <Vision />
         <Testimonials />
         <Contact />
       </main>

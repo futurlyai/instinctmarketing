@@ -8,14 +8,12 @@ import { EditorControls } from "@/components/editor/editor-controls";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import About from "@/pages/about";
-import Vision from "@/pages/vision";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
-      <Route path="/vision" component={Vision} />
       <Route component={NotFound} />
     </Switch>
   );
