@@ -7,15 +7,17 @@ import agent1 from "@assets/stock_images/advanced_ai_robot_he_16ccf5dd.jpg";
 import agent2 from "@assets/stock_images/futuristic_robot_por_02edbf8d.jpg";
 import agent3 from "@assets/stock_images/futuristic_robot_por_0d4080d2.jpg";
 import agent4 from "@assets/stock_images/futuristic_robot_por_45b8d164.jpg";
+import agent5 from "@assets/stock_images/futuristic_robot_ana_8ea6be56.jpg";
+import agent6 from "@assets/stock_images/cyborg_connecting_di_34a3ff10.jpg";
 
 const agents = [
   {
     id: "agent-1",
-    name: "AdVenger",
-    role: "Paid Ads Strategist",
-    desc: "Builds, optimizes, and scales Google, Meta, and YouTube campaigns for maximum ROI.",
+    name: "NEXUS",
+    role: "Lead Architect",
+    desc: "Orchestrates multi-channel acquisition funnels with predictive modeling.",
     image: agent1,
-    specs: ["Campaign Scaling", "ROI Maximization", "Multi-Channel Optimization"]
+    specs: ["Conversion Optimization", "Funnel Logic", "Behavior Analysis"]
   },
   {
     id: "agent-2",
@@ -40,6 +42,22 @@ const agents = [
     desc: "Manages social interactions and community growth vectors.",
     image: agent4,
     specs: ["Sentiment Analysis", "Viral Mechanics", "Audience Growth"]
+  },
+  {
+    id: "agent-5",
+    name: "AdVenger",
+    role: "Paid Ads Strategist",
+    desc: "Builds, optimizes, and scales Google, Meta, and YouTube campaigns for maximum ROI.",
+    image: agent5,
+    specs: ["Campaign Scaling", "ROI Maximization", "Multi-Channel Optimization"]
+  },
+  {
+    id: "agent-6",
+    name: "FlowForge",
+    role: "Workflow Automation Engineer",
+    desc: "Builds sequences, follow-up systems, triggers, routing, and logic flows.",
+    image: agent6,
+    specs: ["Sequence Building", "Logic Routing", "Trigger Systems"]
   }
 ];
 
