@@ -9,6 +9,7 @@ export function Navbar() {
 
   const links = [
     { href: "/#solutions", label: "Protocols" },
+    { href: "/agents", label: "Agents" },
     { href: "/vision", label: "Vision" },
     { href: "/about", label: "About Us" },
   ];
