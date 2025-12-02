@@ -11,6 +11,7 @@ import agent5 from "@assets/stock_images/futuristic_robot_ana_8ea6be56.jpg";
 import agent6 from "@assets/stock_images/cyborg_connecting_di_34a3ff10.jpg";
 import agent7 from "@assets/stock_images/futuristic_cyberneti_743ebc12.jpg";
 import agent8 from "@assets/stock_images/friendly_ai_robot_as_04717b6a.jpg";
+import agent9 from "@assets/stock_images/creative_artistic_ai_d6115a3c.jpg";
 
 const agents = [
   {
@@ -76,6 +77,14 @@ const agents = [
     desc: "Human-like chat and SMS sales assistant that qualifies leads, answers questions, and books appointments 24/7.",
     image: agent8,
     specs: ["Lead Qualification", "Conversational AI", "Appointment Setting"]
+  },
+  {
+    id: "agent-9",
+    name: "BrandBotix",
+    role: "Brand Strategist",
+    desc: "Builds messaging, tone, taglines, positioning, and identity frameworks.",
+    image: agent9,
+    specs: ["Identity Frameworks", "Tone Analysis", "Positioning Strategy"]
   }
 ];
 
