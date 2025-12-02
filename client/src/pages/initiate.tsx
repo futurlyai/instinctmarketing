@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/navbar";
+import { Seo } from "@/components/layout/seo";
 import { Contact } from "@/components/sections/contact";
 import { EditableText } from "@/components/editor/editable";
 import { motion } from "framer-motion";
@@ -6,6 +7,7 @@ import { motion } from "framer-motion";
 export default function Initiate() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-white">
+      <Seo title="Initiate Transformation | Instinct Marketing" description="Begin the transformation. Tell us your objectives, and we will architect the path to dominance." />
       <Navbar />
       <main className="pt-20">
         <section className="py-24 relative overflow-hidden">

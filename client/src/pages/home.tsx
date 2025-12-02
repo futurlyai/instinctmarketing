@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/navbar";
+import { Seo } from "@/components/layout/seo";
 import { Hero } from "@/components/sections/hero";
 import { Recognition } from "@/components/sections/recognition";
 import { Power } from "@/components/sections/power";
@@ -12,6 +13,7 @@ import { Contact } from "@/components/sections/contact";
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-white">
+      <Seo />
       <Navbar />
       <main>
         <Hero />
