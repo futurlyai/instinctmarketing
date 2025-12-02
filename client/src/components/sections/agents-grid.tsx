@@ -3,7 +3,7 @@ import { EditableText, EditableImage } from "@/components/editor/editable";
 import { Cpu, Zap, Activity, Lock } from "lucide-react";
 
 // Import the stock images for default content
-import agent1 from "@assets/stock_images/futuristic_robot_por_431aeb95.jpg";
+import agent1 from "@assets/stock_images/advanced_ai_robot_he_16ccf5dd.jpg";
 import agent2 from "@assets/stock_images/futuristic_robot_por_02edbf8d.jpg";
 import agent3 from "@assets/stock_images/futuristic_robot_por_0d4080d2.jpg";
 import agent4 from "@assets/stock_images/futuristic_robot_por_45b8d164.jpg";
