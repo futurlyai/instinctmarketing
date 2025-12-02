@@ -10,6 +10,7 @@ import agent4 from "@assets/stock_images/futuristic_robot_por_45b8d164.jpg";
 import agent5 from "@assets/stock_images/futuristic_robot_ana_8ea6be56.jpg";
 import agent6 from "@assets/stock_images/cyborg_connecting_di_34a3ff10.jpg";
 import agent7 from "@assets/stock_images/futuristic_cyberneti_743ebc12.jpg";
+import agent8 from "@assets/stock_images/friendly_ai_robot_as_04717b6a.jpg";
 
 const agents = [
   {
@@ -67,6 +68,14 @@ const agents = [
     desc: "Tracks keyword movements, competitor shifts, and algorithm trends in real time.",
     image: agent7,
     specs: ["Keyword Topology", "Competitor Shifts", "Algorithm Trends"]
+  },
+  {
+    id: "agent-8",
+    name: "Conversa",
+    role: "Sales Assistant",
+    desc: "Human-like chat and SMS sales assistant that qualifies leads, answers questions, and books appointments 24/7.",
+    image: agent8,
+    specs: ["Lead Qualification", "Conversational AI", "Appointment Setting"]
   }
 ];
 
