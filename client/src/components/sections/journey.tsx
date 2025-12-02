@@ -53,24 +53,6 @@ export function Journey() {
                 defaultContent="Founded by a team of marketing pioneers, we have evolved over two decades to stay ahead of industry trends. Our commitment to integrating AI into our services reflects our belief in harnessing technology to drive exceptional results for our clients." 
               />
             </div>
-            
-            <div className="flex items-center gap-8">
-              <Button 
-                className="bg-white hover:bg-gray-200 text-black font-semibold rounded-lg px-8 py-6 h-auto text-base"
-              >
-                <EditableText id="journey-btn-primary" defaultContent="Learn More" />
-              </Button>
-              
-              <Button 
-                variant="ghost" 
-                className="text-white hover:bg-transparent hover:text-primary p-0 h-auto text-base font-medium group"
-              >
-                <span className="flex items-center gap-2">
-                  <EditableText id="journey-btn-secondary" defaultContent="Join Us" />
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Button>
-            </div>
           </motion.div>
 
         </div>
