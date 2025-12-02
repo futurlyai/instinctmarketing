@@ -39,9 +39,11 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <Button variant="default" className="bg-secondary hover:bg-secondary/90 text-white rounded-none skew-x-[-10deg] px-6 font-display font-bold tracking-wide">
-            <span className="skew-x-[10deg]">INITIATE</span>
-          </Button>
+          <Link href="/initiate">
+            <Button variant="default" className="bg-secondary hover:bg-secondary/90 text-white rounded-none skew-x-[-10deg] px-6 font-display font-bold tracking-wide">
+              <span className="skew-x-[10deg]">INITIATE</span>
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -70,9 +72,11 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <Button className="w-full bg-secondary text-white rounded-none font-bold">
-            INITIATE
-          </Button>
+          <Link href="/initiate">
+            <Button className="w-full bg-secondary text-white rounded-none font-bold">
+              INITIATE
+            </Button>
+          </Link>
         </motion.div>
       )}
     </nav>
