@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import man from "@assets/stock_images/confident_business_m_7a0bc3d2.jpg";
 import woman from "@assets/stock_images/creative_business_wo_03952674.jpg";
+import angelina from "@/angelina.jpg";
 import { EditableText, EditableImage } from "@/components/editor/editable";
 
 const team = [
@@ -13,10 +14,10 @@ const team = [
   },
   {
     id: "member-2",
-    defaultName: "Alice Johnson",
+    defaultName: "Angelina",
     defaultRole: "Chief Strategist",
     defaultBio: "Specializes in integrating AI with human-centric marketing strategies. She brings a wealth of knowledge helping every client reach their fullest potential. Her understanding of both the technical landscape and the business side allows her to craft branding, content, and experiences that connect authentically.",
-    defaultImage: woman,
+    defaultImage: angelina,
   },
   {
     id: "member-3",
