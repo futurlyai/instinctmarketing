@@ -81,12 +81,12 @@ export function EditableImage({ id, src: defaultSrc, alt, className }: EditableI
       <img src={src} alt={alt} className={cn("w-full h-full object-cover", className)} />
       
       {isEditing && (
-        <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-50">
           <Button 
             variant="secondary" 
             size="sm" 
             onClick={() => fileInputRef.current?.click()}
-            className="gap-2"
+            className="gap-2 pointer-events-auto"
           >
             <Upload className="w-4 h-4" /> Change Image
           </Button>
