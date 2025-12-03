@@ -30,7 +30,12 @@ export function EditorProvider({ children }: { children: React.ReactNode }) {
   const updateContent = (id: string, value: string) => {
     const newContent = { ...content, [id]: value };
     setContent(newContent);
-    localStorage.setItem("site_content", JSON.stringify(newContent));
+    try {
+      localStorage.setItem("site_content", JSON.stringify(newContent));
+    } catch (e) {
+      console.error("Failed to save content to localStorage", e);
+      // Don't crash the app if quota exceeded
+    }
   };
 
   return (

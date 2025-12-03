@@ -70,10 +70,42 @@ export function EditableImage({ id, src: defaultSrc, alt, className }: EditableI
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        const result = reader.result as string;
-        setSrc(result);
-        setHasError(false);
-        updateContent(id, result);
+        const img = new Image();
+        img.src = reader.result as string;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          
+          // Max dimensions
+          const MAX_WIDTH = 800;
+          const MAX_HEIGHT = 800;
+          
+          let width = img.width;
+          let height = img.height;
+          
+          if (width > height) {
+            if (width > MAX_WIDTH) {
+              height *= MAX_WIDTH / width;
+              width = MAX_WIDTH;
+            }
+          } else {
+            if (height > MAX_HEIGHT) {
+              width *= MAX_HEIGHT / height;
+              height = MAX_HEIGHT;
+            }
+          }
+          
+          canvas.width = width;
+          canvas.height = height;
+          
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, width, height);
+            const compressedResult = canvas.toDataURL('image/jpeg', 0.7); // Compress to JPEG with 0.7 quality
+            setSrc(compressedResult);
+            setHasError(false);
+            updateContent(id, compressedResult);
+          }
+        };
       };
       reader.readAsDataURL(file);
     }
