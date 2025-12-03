@@ -77,18 +77,27 @@ export function EditableImage({ id, src: defaultSrc, alt, className }: EditableI
   };
 
   return (
-    <div className={cn("relative group", className)}>
-      <img src={src} alt={alt} className={cn("w-full h-full object-cover", className)} />
+    <div className={cn("relative group min-h-[50px]", className)}>
+      {src ? (
+        <img src={src} alt={alt} className={cn("w-full h-full object-cover", className)} />
+      ) : (
+        <div className={cn("w-full h-full flex items-center justify-center bg-secondary/10 text-muted-foreground", className)}>
+          <Upload className="w-8 h-8 opacity-50" />
+        </div>
+      )}
       
       {isEditing && (
         <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-50">
           <Button 
             variant="secondary" 
             size="sm" 
-            onClick={() => fileInputRef.current?.click()}
-            className="gap-2 pointer-events-auto"
+            onClick={(e) => {
+              e.stopPropagation();
+              fileInputRef.current?.click();
+            }}
+            className="gap-2 pointer-events-auto shadow-lg"
           >
-            <Upload className="w-4 h-4" /> Change Image
+            <Upload className="w-4 h-4" /> {src ? "Change Image" : "Upload Image"}
           </Button>
           <input 
             type="file" 
