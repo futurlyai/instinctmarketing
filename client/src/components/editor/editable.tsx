@@ -55,11 +55,13 @@ interface EditableImageProps {
 export function EditableImage({ id, src: defaultSrc, alt, className }: EditableImageProps) {
   const { isEditing, content, updateContent } = useEditor();
   const [src, setSrc] = useState(content[id] || defaultSrc);
+  const [hasError, setHasError] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (content[id]) {
+    if (content[id] !== undefined) {
       setSrc(content[id]);
+      setHasError(false);
     }
   }, [content, id]);
 
@@ -70,34 +72,47 @@ export function EditableImage({ id, src: defaultSrc, alt, className }: EditableI
       reader.onloadend = () => {
         const result = reader.result as string;
         setSrc(result);
+        setHasError(false);
         updateContent(id, result);
       };
       reader.readAsDataURL(file);
     }
   };
 
+  const showImage = src && !hasError;
+
   return (
-    <div className={cn("relative group min-h-[50px]", className)}>
-      {src ? (
-        <img src={src} alt={alt} className={cn("w-full h-full object-cover", className)} />
+    <div className={cn("relative group min-h-[100px] bg-secondary/5 overflow-hidden", className)}>
+      {showImage ? (
+        <img 
+          src={src} 
+          alt={alt} 
+          className={cn("w-full h-full object-cover", className)} 
+          onError={() => setHasError(true)}
+        />
       ) : (
-        <div className={cn("w-full h-full flex items-center justify-center bg-secondary/10 text-muted-foreground", className)}>
-          <Upload className="w-8 h-8 opacity-50" />
+        <div className={cn("w-full h-full flex flex-col items-center justify-center bg-secondary/10 text-muted-foreground p-4", className)}>
+          <Upload className="w-8 h-8 opacity-50 mb-2" />
+          <span className="text-xs uppercase tracking-wider opacity-70">
+            {hasError ? "Image Error" : "Upload Image"}
+          </span>
         </div>
       )}
       
       {isEditing && (
-        <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-50">
+        <div 
+          className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-50 cursor-pointer"
+          onClick={(e) => {
+            e.stopPropagation();
+            fileInputRef.current?.click();
+          }}
+        >
           <Button 
             variant="secondary" 
             size="sm" 
-            onClick={(e) => {
-              e.stopPropagation();
-              fileInputRef.current?.click();
-            }}
-            className="gap-2 pointer-events-auto shadow-lg"
+            className="gap-2 pointer-events-none shadow-xl"
           >
-            <Upload className="w-4 h-4" /> {src ? "Change Image" : "Upload Image"}
+            <Upload className="w-4 h-4" /> {showImage ? "Change Photo" : "Upload Photo"}
           </Button>
           <input 
             type="file" 
