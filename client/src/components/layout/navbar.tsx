@@ -37,13 +37,14 @@ export function Navbar() {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-mono text-muted-foreground hover:text-white hover:text-glow-blue transition-all uppercase tracking-wider"
             >
-              {link.label}
-            </a>
+              <span className="text-sm font-mono text-muted-foreground hover:text-white hover:text-glow-blue transition-all uppercase tracking-wider cursor-pointer">
+                {link.label}
+              </span>
+            </Link>
           ))}
           <Button asChild variant="default" className="bg-secondary hover:bg-secondary/90 text-white rounded-none skew-x-[-10deg] px-6 font-display font-bold tracking-wide">
             <Link href="/initiate">
@@ -69,14 +70,17 @@ export function Navbar() {
           className="md:hidden absolute top-full left-0 right-0 glass-card border-t border-white/5 p-6 flex flex-col gap-4"
         >
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
-              className="text-lg font-display font-bold text-white uppercase tracking-widest hover:text-primary"
-              onClick={() => setIsOpen(false)}
             >
-              {link.label}
-            </a>
+              <span 
+                className="text-lg font-display font-bold text-white uppercase tracking-widest hover:text-primary cursor-pointer"
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+              </span>
+            </Link>
           ))}
           <Button asChild className="w-full bg-secondary text-white rounded-none font-bold">
             <Link href="/initiate">
