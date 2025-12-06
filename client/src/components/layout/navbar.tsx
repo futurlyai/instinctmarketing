@@ -27,9 +27,9 @@ export function Navbar() {
                 className="h-full w-auto object-contain" 
               />
             </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-2xl leading-none text-white tracking-wider">INSTINCT</span>
-              <span className="text-[10px] font-mono text-primary tracking-[0.2em] uppercase group-hover:text-secondary transition-colors">Marketing Systems</span>
+            <div className="flex flex-col justify-center">
+              <span className="font-display font-bold text-3xl leading-none text-white tracking-wider">INSTINCT</span>
+              <span className="text-xs font-mono text-primary tracking-[0.3em] uppercase group-hover:text-secondary transition-colors pl-1">MARKETING</span>
             </div>
           </div>
         </Link>
