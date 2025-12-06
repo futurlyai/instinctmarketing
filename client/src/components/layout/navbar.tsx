@@ -68,13 +68,13 @@ export function Navbar() {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              <a 
-                className="text-sm font-mono text-muted-foreground hover:text-white hover:text-glow-blue transition-all uppercase tracking-wider cursor-pointer"
-                onClick={(e) => handleNavClick(e, link.href)}
-              >
-                {link.label}
-              </a>
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-mono text-muted-foreground hover:text-white hover:text-glow-blue transition-all uppercase tracking-wider cursor-pointer"
+              onClick={(e) => handleNavClick(e, link.href)}
+            >
+              {link.label}
             </Link>
           ))}
           <Button asChild variant="default" className="bg-secondary hover:bg-secondary/90 text-white rounded-none skew-x-[-10deg] px-6 font-display font-bold tracking-wide">
@@ -101,20 +101,18 @@ export function Navbar() {
           className="md:hidden absolute top-full left-0 right-0 glass-card border-t border-white/5 p-6 flex flex-col gap-4"
         >
           {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              <a 
-                className="text-lg font-display font-bold text-white uppercase tracking-widest hover:text-primary cursor-pointer"
-                onClick={(e) => handleNavClick(e, link.href)}
-              >
-                {link.label}
-              </a>
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-lg font-display font-bold text-white uppercase tracking-widest hover:text-primary cursor-pointer"
+              onClick={(e) => handleNavClick(e, link.href)}
+            >
+              {link.label}
             </Link>
           ))}
           <Button asChild className="w-full bg-secondary text-white rounded-none font-bold">
-            <Link href="/initiate">
-              <a onClick={() => setIsOpen(false)}>
-                INITIATE
-              </a>
+            <Link href="/initiate" onClick={() => setIsOpen(false)}>
+              INITIATE
             </Link>
           </Button>
         </motion.div>
