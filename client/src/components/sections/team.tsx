@@ -16,7 +16,7 @@ const team = [
     id: "member-2",
     defaultName: "Angelina",
     defaultRole: "Chief Strategist",
-    defaultBio: "Specializes in integrating AI with human-centric marketing strategies. She brings a wealth of knowledge helping every client reach their fullest potential. Her understanding of both the technical landscape and the business side allows her to craft branding, content, and experiences that connect authentically.",
+    defaultBio: "Her expertise includes website development, digital strategy, branding, and SEO optimization.",
     defaultImage: angelina,
   },
   {
