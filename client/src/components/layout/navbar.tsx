@@ -1,8 +1,9 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowRight, Zap } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { useState } from "react";
+import logoBrain from "@/logo-brain.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,8 +20,13 @@ export function Navbar() {
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
         <Link href="/">
           <div className="flex items-center gap-2 cursor-pointer group">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center skew-x-[-10deg] shadow-lg shadow-primary/20">
-              <Zap className="w-6 h-6 text-white skew-x-[10deg]" />
+            <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
+               <img 
+                src={logoBrain} 
+                alt="Instinct Brain" 
+                className="w-[180%] max-w-none object-cover object-left" 
+                style={{ clipPath: "circle(25% at 28% 50%)" }}
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-display font-bold text-2xl leading-none text-white tracking-wider">INSTINCT</span>
