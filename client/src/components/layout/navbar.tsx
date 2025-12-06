@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { useState } from "react";
-import logoBrain from "@/logo-brain.jpg";
+import logoBrain from "@/logo-brain.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,7 +25,6 @@ export function Navbar() {
                 src={logoBrain} 
                 alt="Instinct Brain" 
                 className="h-full w-auto object-contain" 
-                style={{ mixBlendMode: "screen", filter: "invert(1) hue-rotate(180deg) brightness(1.5) contrast(1.2)" }}
               />
             </div>
             <div className="flex flex-col">
