@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { useState } from "react";
-import logoBrain from "@/logo-brain.png";
+import logoBrain from "@/logo-brain.jpg";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
