@@ -25,6 +25,7 @@ export function Navbar() {
                 src={logoBrain} 
                 alt="Instinct Brain" 
                 className="h-full w-auto object-contain" 
+                style={{ mixBlendMode: "screen", filter: "invert(1) hue-rotate(180deg) brightness(1.5) contrast(1.2)" }}
               />
             </div>
             <div className="flex flex-col">
