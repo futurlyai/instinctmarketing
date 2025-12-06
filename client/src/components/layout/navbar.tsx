@@ -1,12 +1,13 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
 import logoBrain from "@/logo-brain.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [location, setLocation] = useLocation();
 
   const links = [
     { href: "/#solutions", label: "Systems" },
@@ -14,6 +15,36 @@ export function Navbar() {
     { href: "/vision", label: "Vision" },
     { href: "/about", label: "About Us" },
   ];
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("/#")) {
+      e.preventDefault();
+      const elementId = href.substring(2);
+      
+      if (location === "/") {
+        // We are already on home, just scroll
+        const element = document.getElementById(elementId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+        setIsOpen(false);
+      } else {
+        // We are not on home, navigate to home then scroll
+        setLocation("/");
+        // Use setTimeout to allow navigation to happen before scrolling
+        setTimeout(() => {
+          const element = document.getElementById(elementId);
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 100);
+        setIsOpen(false);
+      }
+    } else {
+      // Normal page navigation
+      setIsOpen(false);
+    }
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
@@ -37,13 +68,13 @@ export function Navbar() {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-            >
-              <span className="text-sm font-mono text-muted-foreground hover:text-white hover:text-glow-blue transition-all uppercase tracking-wider cursor-pointer">
+            <Link key={link.href} href={link.href}>
+              <a 
+                className="text-sm font-mono text-muted-foreground hover:text-white hover:text-glow-blue transition-all uppercase tracking-wider cursor-pointer"
+                onClick={(e) => handleNavClick(e, link.href)}
+              >
                 {link.label}
-              </span>
+              </a>
             </Link>
           ))}
           <Button asChild variant="default" className="bg-secondary hover:bg-secondary/90 text-white rounded-none skew-x-[-10deg] px-6 font-display font-bold tracking-wide">
@@ -70,21 +101,20 @@ export function Navbar() {
           className="md:hidden absolute top-full left-0 right-0 glass-card border-t border-white/5 p-6 flex flex-col gap-4"
         >
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-            >
-              <span 
+            <Link key={link.href} href={link.href}>
+              <a 
                 className="text-lg font-display font-bold text-white uppercase tracking-widest hover:text-primary cursor-pointer"
-                onClick={() => setIsOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href)}
               >
                 {link.label}
-              </span>
+              </a>
             </Link>
           ))}
           <Button asChild className="w-full bg-secondary text-white rounded-none font-bold">
             <Link href="/initiate">
-              INITIATE
+              <a onClick={() => setIsOpen(false)}>
+                INITIATE
+              </a>
             </Link>
           </Button>
         </motion.div>
