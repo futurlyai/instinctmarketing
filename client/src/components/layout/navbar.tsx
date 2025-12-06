@@ -20,12 +20,11 @@ export function Navbar() {
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
         <Link href="/">
           <div className="flex items-center gap-2 cursor-pointer group">
-            <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
+            <div className="h-20 w-auto flex items-center justify-center overflow-hidden">
                <img 
                 src={logoBrain} 
                 alt="Instinct Brain" 
-                className="w-[180%] max-w-none object-cover object-left" 
-                style={{ clipPath: "circle(25% at 28% 50%)" }}
+                className="h-full w-auto object-contain" 
               />
             </div>
             <div className="flex flex-col">
