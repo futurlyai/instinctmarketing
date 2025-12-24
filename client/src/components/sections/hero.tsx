@@ -23,39 +23,32 @@ export function Hero() {
             <EditableText id="hero-badge" defaultContent="Next-Gen Marketing" as="span" />
           </div>
           
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-none mb-6 text-white tracking-tight">
-            <EditableText id="hero-title-1" defaultContent="We Don’t Guess." as="span" />
+          <h1 className="font-display text-6xl md:text-7xl lg:text-8xl font-bold leading-none mb-6 text-white tracking-tight">
+            <EditableText id="hero-title-1" defaultContent="INSTINCT" as="span" />
             <br />
             <EditableText 
               id="hero-title-2" 
-              defaultContent="We Generate Leads." 
+              defaultContent="MARKETING" 
               as="span"
               className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x caret-white"
             />
           </h1>
           
-          <div className="text-xl md:text-2xl text-white/90 font-medium mb-4 max-w-2xl">
-             <EditableText 
-              id="hero-subheadline" 
-              defaultContent="Proven lead generation systems refined over decades—so growth isn’t a gamble." 
-            />
-          </div>
-
-          <div className="text-lg md:text-xl text-muted-foreground mb-10 leading-relaxed max-w-xl border-l-2 border-secondary/50 pl-6">
+          <div className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-xl border-l-2 border-secondary/50 pl-6">
             <EditableText 
               id="hero-description" 
-              defaultContent="From the early days of digital marketing to today’s AI-powered future, we help businesses move forward—confidently." 
+              defaultContent='The fusion of <span class="text-white font-semibold">Human Strategy</span> and <span class="text-primary font-semibold">AI Precision</span>. We build the future of lead generation.' 
             />
           </div>
           
           <div className="flex flex-wrap gap-4">
             <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white h-16 px-10 text-lg rounded-none skew-x-[-10deg] transition-all hover:skew-x-0 shadow-[0_0_20px_rgba(249,115,22,0.4)]">
               <span className="skew-x-[10deg] group-hover:skew-x-0 flex items-center gap-2">
-                See How We Work <ArrowRight className="w-5 h-5" />
+                Start Transformation <ArrowRight className="w-5 h-5" />
               </span>
             </Button>
             <Button variant="outline" size="lg" className="h-16 px-10 text-lg border-primary/30 text-primary hover:bg-primary/10 rounded-none skew-x-[-10deg] transition-all hover:skew-x-0">
-              <span className="skew-x-[10deg]">Talk to an Expert</span>
+              <span className="skew-x-[10deg]">Explore Tech</span>
             </Button>
           </div>
 
