@@ -1,14 +1,15 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { EditableText } from "@/components/editor/editable";
 
 const team = [
   {
     id: "bill",
     name: "Bill Broadbent",
     role: "Founder & CEO",
+    initials: "BB",
+    color: "from-primary to-blue-600",
     shortBio: "Three decades building marketing systems that turn demand into revenue.",
     fullBio: `Bill Broadbent has spent over 30 years at the intersection of marketing and technology. He founded Instinct Marketing with a simple belief: that sustainable business growth comes from systems, not shortcuts.
 
@@ -22,6 +23,8 @@ Today, Bill leads Instinct Marketing's vision and strategy, ensuring that every 
     id: "brian",
     name: "Brian Broadbent",
     role: "Chief Operating Officer",
+    initials: "BB",
+    color: "from-secondary to-orange-600",
     shortBio: "Institutional-grade analytics applied to performance marketing.",
     fullBio: `Brian Broadbent brings a unique perspective to marketing operations—one shaped by years in institutional finance and data-driven decision making.
 
@@ -35,6 +38,8 @@ His background in analytics means nothing gets past him. If a number looks off, 
     id: "yung",
     name: "Yung-Yao Shen",
     role: "Chief Technology Officer",
+    initials: "YS",
+    color: "from-green-500 to-emerald-600",
     shortBio: "Architect of the systems that turn marketing data into reliable growth.",
     fullBio: `Yung-Yao Shen is the technical backbone of Instinct Marketing. As CTO, he designs and maintains the infrastructure that makes modern marketing automation possible.
 
@@ -48,6 +53,8 @@ His philosophy is simple: technology should make marketing more effective, not m
     id: "angelina",
     name: "Angelina Widmoser",
     role: "Creative Director",
+    initials: "AW",
+    color: "from-purple-500 to-pink-600",
     shortBio: "A new generation of creative—fluent in platforms, focused on outcomes.",
     fullBio: `Angelina Widmoser represents the next generation of marketing creative—one that's grown up alongside the platforms that now dominate attention.
 
@@ -63,26 +70,21 @@ export function Team() {
   const [selectedMember, setSelectedMember] = useState<typeof team[0] | null>(null);
 
   return (
-    <section id="team" className="py-24 bg-black/40">
+    <section id="team" className="py-20">
       <div className="container px-6 mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white">
-            <EditableText 
-              id="team-headline" 
-              defaultContent='Experience Where It Matters. <span class="text-primary">Execution Where It Counts.</span>' 
-            />
+            Experience Where It Matters.{" "}
+            <span className="text-primary">Execution Where It Counts.</span>
           </h2>
-          <div className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            <EditableText 
-              id="team-intro" 
-              defaultContent="Instinct Marketing is built by people who understand every side of growth—strategy, capital, systems, and creative. Our leadership team combines decades of experience with modern execution to ensure results aren't theoretical—they're real." 
-            />
-          </div>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            Our leadership team combines decades of experience with modern execution to ensure results aren't theoretical—they're real.
+          </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -93,51 +95,78 @@ export function Team() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="glass-card p-6 rounded-lg border border-white/5 hover:border-primary/30 transition-colors cursor-pointer group"
+              whileHover={{ scale: 1.02, y: -4 }}
+              className="glass-card p-6 rounded-lg border border-white/5 hover:border-primary/40 transition-all duration-300 cursor-pointer group relative overflow-hidden"
               onClick={() => setSelectedMember(member)}
               data-testid={`team-card-${member.id}`}
             >
-              <h3 className="font-display text-2xl font-bold text-white mb-1">
-                <EditableText 
-                  id={`team-${member.id}-name`} 
-                  defaultContent={member.name} 
-                />
-              </h3>
-              <div className="text-primary font-mono text-sm tracking-wider uppercase mb-4">
-                <EditableText 
-                  id={`team-${member.id}-role`} 
-                  defaultContent={member.role} 
-                />
+              {/* Background gradient accent */}
+              <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${member.color} opacity-10 blur-2xl group-hover:opacity-20 transition-opacity`} />
+              
+              <div className="flex items-start gap-4 relative">
+                {/* Avatar with initials */}
+                <motion.div 
+                  className={`w-14 h-14 rounded-lg bg-gradient-to-br ${member.color} flex items-center justify-center flex-shrink-0`}
+                  whileHover={{ rotate: [0, -5, 5, 0] }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <span className="font-display font-bold text-white text-lg">
+                    {member.initials}
+                  </span>
+                </motion.div>
+                
+                <div className="flex-1">
+                  <h3 className="font-display text-xl font-bold text-white mb-1">
+                    {member.name}
+                  </h3>
+                  <p className="text-primary font-mono text-xs tracking-wider uppercase mb-3">
+                    {member.role}
+                  </p>
+                  <p className="text-muted-foreground text-sm mb-3">
+                    {member.shortBio}
+                  </p>
+                  <span className="inline-flex items-center text-primary text-sm group-hover:gap-2 transition-all">
+                    Learn More <ArrowRight className="w-4 h-4 ml-1 group-hover:ml-2 transition-all" />
+                  </span>
+                </div>
               </div>
-              <div className="text-muted-foreground mb-4">
-                <EditableText 
-                  id={`team-${member.id}-short`} 
-                  defaultContent={member.shortBio} 
-                />
-              </div>
-              <span className="inline-flex items-center text-primary text-sm group-hover:gap-2 transition-all">
-                Learn More <ArrowRight className="w-4 h-4 ml-1 group-hover:ml-2 transition-all" />
-              </span>
             </motion.div>
           ))}
         </div>
       </div>
 
-      <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
-        <DialogContent className="max-w-2xl bg-background border-white/10">
-          <DialogHeader>
-            <DialogTitle className="font-display text-3xl font-bold text-white">
-              {selectedMember?.name}
-            </DialogTitle>
-            <p className="text-primary font-mono text-sm tracking-wider uppercase">
-              {selectedMember?.role}
-            </p>
-          </DialogHeader>
-          <div className="mt-4 text-muted-foreground leading-relaxed whitespace-pre-line">
-            {selectedMember?.fullBio}
-          </div>
-        </DialogContent>
-      </Dialog>
+      <AnimatePresence>
+        <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
+          <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-xl border-white/10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+            >
+              <DialogHeader>
+                <div className="flex items-center gap-4 mb-2">
+                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${selectedMember?.color} flex items-center justify-center`}>
+                    <span className="font-display font-bold text-white">
+                      {selectedMember?.initials}
+                    </span>
+                  </div>
+                  <div>
+                    <DialogTitle className="font-display text-2xl font-bold text-white">
+                      {selectedMember?.name}
+                    </DialogTitle>
+                    <p className="text-primary font-mono text-xs tracking-wider uppercase">
+                      {selectedMember?.role}
+                    </p>
+                  </div>
+                </div>
+              </DialogHeader>
+              <div className="mt-4 text-muted-foreground leading-relaxed whitespace-pre-line text-sm">
+                {selectedMember?.fullBio}
+              </div>
+            </motion.div>
+          </DialogContent>
+        </Dialog>
+      </AnimatePresence>
     </section>
   );
 }
