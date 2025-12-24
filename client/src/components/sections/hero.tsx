@@ -2,23 +2,11 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { Link } from "wouter";
-import { EditableText, EditableImage } from "@/components/editor/editable";
-import heroBackground from "@assets/generated_images/futuristic_digital_network_background.png";
+import { EditableText } from "@/components/editor/editable";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <EditableImage
-          id="hero-background"
-          src={heroBackground}
-          alt="Futuristic digital network"
-          className="w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
-      </div>
-
+    <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
       {/* Ambient Glows */}
       <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
       <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />

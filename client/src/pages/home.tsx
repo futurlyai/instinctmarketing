@@ -1,14 +1,9 @@
 import { Navbar } from "@/components/layout/navbar";
 import { Seo } from "@/components/layout/seo";
 import { Hero } from "@/components/sections/hero";
-import { TheShift } from "@/components/sections/the-shift";
-import { AiPositioning } from "@/components/sections/ai-positioning";
-import { Experience } from "@/components/sections/experience";
-import { DesignedToConvert } from "@/components/sections/designed-to-convert";
-import { LongTermSuccess } from "@/components/sections/long-term-success";
+import { WhyInstinct } from "@/components/sections/why-instinct";
+import { ProvenSystems } from "@/components/sections/proven-systems";
 import { Team } from "@/components/sections/team";
-import { Danger } from "@/components/sections/danger";
-import { FinalClose } from "@/components/sections/final-close";
 import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
@@ -21,14 +16,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <TheShift />
-        <AiPositioning />
-        <Experience />
-        <DesignedToConvert />
-        <LongTermSuccess />
+        <WhyInstinct />
+        <ProvenSystems />
         <Team />
-        <Danger />
-        <FinalClose />
         <Contact />
       </main>
     </div>
