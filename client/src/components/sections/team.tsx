@@ -8,30 +8,30 @@ const team = [
   {
     id: "member-1",
     defaultName: "Bill Broadbent",
-    defaultRole: "Founder & CEO",
-    defaultBio: "Three decades building marketing systems that turn demand into revenue.",
+    defaultRole: "CEO & Founder",
+    defaultBio: "Visionary leader with over 20 years of experience in marketing and technology. Bill has spent his entire career turning bold ideas into breakthrough results. Long before he became a pioneer in performance marketing, he was demonstrating the instincts that would define his future.",
     defaultImage: man,
   },
   {
     id: "member-2",
-    defaultName: "Brian Broadbent",
-    defaultRole: "Chief Operating Officer",
-    defaultBio: "Institutional-grade analytics applied to performance marketing.",
-    defaultImage: "", // Placeholder
+    defaultName: "Angelina",
+    defaultRole: "Chief Strategist",
+    defaultBio: "Her expertise includes website development, digital strategy, branding, and SEO optimization.",
+    defaultImage: angelina,
   },
   {
     id: "member-3",
-    defaultName: "Yung-Yao Shen",
-    defaultRole: "Chief Technology Officer",
-    defaultBio: "Architect of the systems that turn marketing data into reliable growth.",
+    defaultName: "Sarah Lee",
+    defaultRole: "Client Success",
+    defaultBio: "Ensures every partner receives personalized guidance and support. Driven, dedicated, and passionate about innovation, she plays a key role in shaping the vision and direction of client relationships.",
     defaultImage: "", // Placeholder
   },
   {
     id: "member-4",
-    defaultName: "Angelina Widmoser",
-    defaultRole: "Creative Director",
-    defaultBio: "A new generation of creative—fluent in platforms, focused on outcomes.",
-    defaultImage: angelina,
+    defaultName: "James Wilson",
+    defaultRole: "Tech Lead",
+    defaultBio: "Manages our technology stack, ensuring seamless integration of AI tools. He builds the strong foundation in marketing technology and business development that gives Instinct Marketing its unique ability to blend creativity with strategy.",
+    defaultImage: "", // Placeholder
   }
 ];
 
@@ -41,10 +41,10 @@ export function Team() {
       <div className="container px-6 mx-auto">
         <div className="text-center mb-20">
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4 text-white">
-            <EditableText id="team-title" defaultContent='Experience Where It <span class="text-primary">Matters</span>.' />
+            <EditableText id="team-title" defaultContent='THE <span class="text-primary">ARCHITECTS</span>' />
           </h2>
-          <div className="text-muted-foreground text-lg max-w-3xl mx-auto">
-            <EditableText id="team-subtitle" defaultContent="Instinct Marketing is built by people who understand every side of growth—strategy, capital, systems, and creative. Our leadership team combines decades of experience with modern execution to ensure results aren’t theoretical—they’re real." />
+          <div className="text-muted-foreground">
+            <EditableText id="team-subtitle" defaultContent="Visionaries driving the next evolution of marketing." />
           </div>
         </div>
 
@@ -58,11 +58,11 @@ export function Team() {
               viewport={{ once: true }}
               className="group"
             >
-              <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center p-6 md:p-8 rounded-2xl transition-colors duration-300 hover:bg-white/5 border border-transparent hover:border-white/5 bg-black/20">
+              <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start p-6 md:p-0 rounded-2xl transition-colors duration-300 hover:bg-white/5 border border-transparent hover:border-white/5">
                 
                 {/* Image Section - Constrained Width */}
-                <div className="w-48 h-48 md:w-56 md:h-56 flex-shrink-0">
-                  <div className="w-full h-full relative overflow-hidden rounded-full border-2 border-white/10 bg-card shadow-xl">
+                <div className="w-full md:w-64 lg:w-72 flex-shrink-0">
+                  <div className="aspect-[3/4] md:aspect-[4/5] relative overflow-hidden rounded-lg border border-white/10 bg-card shadow-xl">
                     {member.defaultImage ? (
                       <EditableImage
                         id={`${member.id}-image`}
@@ -82,8 +82,8 @@ export function Team() {
                 </div>
 
                 {/* Text Content Section */}
-                <div className="flex-grow text-center md:text-left">
-                  <h3 className="font-display font-bold text-3xl md:text-4xl text-white uppercase leading-none mb-2 tracking-tight">
+                <div className="flex-grow py-2">
+                  <h3 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-white uppercase leading-none mb-2 tracking-tight">
                     <EditableText id={`${member.id}-name`} defaultContent={member.defaultName} />
                   </h3>
                   
@@ -91,16 +91,10 @@ export function Team() {
                     <EditableText id={`${member.id}-role`} defaultContent={member.defaultRole} />
                   </div>
                   
-                  <div className="w-12 h-1 bg-secondary mb-6 mx-auto md:mx-0" />
+                  <div className="w-12 h-1 bg-secondary mb-6" />
                   
-                  <div className="text-lg text-muted-foreground leading-relaxed">
+                  <div className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
                     <EditableText id={`${member.id}-bio`} defaultContent={member.defaultBio} />
-                  </div>
-
-                  <div className="mt-6">
-                    <span className="text-sm font-bold text-primary cursor-pointer hover:text-white transition-colors uppercase tracking-widest">
-                       Learn More →
-                    </span>
                   </div>
                 </div>
                 
