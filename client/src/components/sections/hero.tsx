@@ -7,12 +7,12 @@ import { useEffect, useState, useRef } from "react";
 
 function ParticleNetwork() {
   const [particles] = useState(() => 
-    Array.from({ length: 30 }, (_, i) => ({
+    Array.from({ length: 35 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      vx: (Math.random() - 0.5) * 0.02,
-      vy: (Math.random() - 0.5) * 0.02,
+      vx: (Math.random() - 0.5) * 0.03,
+      vy: (Math.random() - 0.5) * 0.03,
       size: Math.random() * 3 + 1,
     }))
   );
@@ -37,8 +37,8 @@ function ParticleNetwork() {
     positions.forEach((p2, j) => {
       if (i < j) {
         const dist = Math.sqrt((p1.x - p2.x) ** 2 + (p1.y - p2.y) ** 2);
-        if (dist < 25) {
-          connections.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, opacity: 1 - dist / 25 });
+        if (dist < 20) {
+          connections.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, opacity: 1 - dist / 20 });
         }
       }
     });
@@ -48,22 +48,32 @@ function ParticleNetwork() {
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       <svg className="w-full h-full">
         {connections.map((conn, i) => (
-          <line
+          <motion.line
             key={i}
             x1={`${conn.x1}%`} y1={`${conn.y1}%`}
             x2={`${conn.x2}%`} y2={`${conn.y2}%`}
             stroke="hsl(var(--primary))"
             strokeWidth="0.5"
-            opacity={conn.opacity * 0.3}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: conn.opacity * 0.4 }}
+            transition={{ duration: 0.3 }}
           />
         ))}
         {positions.map((pos, i) => (
-          <circle
+          <motion.circle
             key={i}
             cx={`${pos.x}%`} cy={`${pos.y}%`}
             r={particles[i].size}
             fill="hsl(var(--primary))"
-            opacity={0.6}
+            animate={{ 
+              opacity: [0.4, 0.8, 0.4],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{ 
+              duration: 2 + Math.random() * 2, 
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
           />
         ))}
       </svg>
@@ -77,64 +87,79 @@ function FloatingOrbs() {
       <motion.div 
         className="absolute w-[600px] h-[600px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, hsla(var(--primary), 0.15) 0%, transparent 70%)",
+          background: "radial-gradient(circle, hsla(var(--primary), 0.2) 0%, transparent 70%)",
           top: "10%",
           left: "20%",
         }}
         animate={{ 
-          x: [0, 80, 0], 
-          y: [0, -50, 0],
-          scale: [1, 1.2, 1],
+          x: [0, 100, 0], 
+          y: [0, -60, 0],
+          scale: [1, 1.3, 1],
+          opacity: [0.5, 0.8, 0.5],
         }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div 
         className="absolute w-[500px] h-[500px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, hsla(var(--secondary), 0.15) 0%, transparent 70%)",
+          background: "radial-gradient(circle, hsla(var(--secondary), 0.2) 0%, transparent 70%)",
           bottom: "10%",
           right: "20%",
         }}
         animate={{ 
-          x: [0, -60, 0], 
-          y: [0, 40, 0],
-          scale: [1, 1.3, 1],
+          x: [0, -80, 0], 
+          y: [0, 50, 0],
+          scale: [1, 1.4, 1],
+          opacity: [0.5, 0.8, 0.5],
         }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div 
-        className="absolute w-[300px] h-[300px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, hsla(var(--primary), 0.1) 0%, transparent 70%)",
-          top: "50%",
-          right: "30%",
-        }}
-        animate={{ 
-          x: [0, 40, 0], 
-          y: [0, -30, 0],
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
       />
     </>
   );
 }
 
-function HexagonGrid() {
+function AnimatedText({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.04]">
-      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="hexagons" width="56" height="100" patternUnits="userSpaceOnUse" patternTransform="scale(1.5)">
-            <path 
-              d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 36 L56 52 L56 84 L28 100 L0 84 L0 52 Z" 
-              fill="none" 
-              stroke="hsl(var(--primary))" 
-              strokeWidth="0.5"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#hexagons)" />
-      </svg>
+    <motion.span className={className}>
+      {text.split("").map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ 
+            duration: 0.4, 
+            delay: delay + i * 0.03,
+            ease: "easeOut"
+          }}
+          style={{ display: "inline-block" }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+    </motion.span>
+  );
+}
+
+function PulsingRing() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      {[1, 2, 3].map((ring) => (
+        <motion.div
+          key={ring}
+          className="absolute rounded-full border border-primary/20"
+          style={{ width: "40%", height: "40%" }}
+          animate={{
+            scale: [1, 2.5, 3],
+            opacity: [0.3, 0.1, 0],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            delay: ring * 1.2,
+            ease: "easeOut",
+          }}
+        />
+      ))}
     </div>
   );
 }
@@ -146,8 +171,8 @@ export function Hero() {
   const smoothX = useSpring(mouseX, { stiffness: 50, damping: 20 });
   const smoothY = useSpring(mouseY, { stiffness: 50, damping: 20 });
   
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [2, -2]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-2, 2]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [3, -3]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-3, 3]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -166,89 +191,100 @@ export function Hero() {
     <section ref={containerRef} className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
       <ParticleNetwork />
       <FloatingOrbs />
-      <HexagonGrid />
+      <PulsingRing />
 
       <div className="container mx-auto px-6 text-center relative z-10 max-w-5xl">
         <motion.div
           style={{ rotateX, rotateY, transformPerspective: 1000 }}
           className="will-change-transform"
         >
+          {/* Status Badge */}
           <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+            className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm"
+          >
+            <motion.span 
+              className="w-2 h-2 rounded-full bg-primary"
+              animate={{ 
+                scale: [1, 1.3, 1],
+                boxShadow: ["0 0 0px hsl(var(--primary))", "0 0 20px hsl(var(--primary))", "0 0 0px hsl(var(--primary))"]
+              }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            />
+            <motion.span 
+              className="text-sm font-mono text-primary tracking-wider"
+              animate={{ opacity: [0.7, 1, 0.7] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              SYSTEMS ONLINE
+            </motion.span>
+          </motion.div>
+
+          {/* Main Headline with letter-by-letter animation */}
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 text-white tracking-tight">
+            <AnimatedText text="We Don't Guess." delay={0.4} />
+            <br />
+            <motion.span 
+              className="relative inline-block"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1 }}
+            >
+              <motion.span
+                className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-secondary"
+                animate={{ 
+                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                }}
+                transition={{ duration: 5, repeat: Infinity }}
+                style={{ backgroundSize: "200% 200%" }}
+              >
+                <AnimatedText text="We Generate Leads." delay={0.9} />
+              </motion.span>
+              <motion.span
+                className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: 1.8, duration: 0.8, ease: "easeOut" }}
+              />
+            </motion.span>
+          </h1>
+          
+          {/* Subheadline with fade up */}
+          <motion.div 
+            className="text-xl md:text-2xl text-muted-foreground mb-6 leading-relaxed max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, delay: 1.6 }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm"
-            >
-              <motion.span 
-                className="w-2 h-2 rounded-full bg-primary"
-                animate={{ 
-                  boxShadow: ["0 0 0px hsl(var(--primary))", "0 0 15px hsl(var(--primary))", "0 0 0px hsl(var(--primary))"]
-                }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              />
-              <span className="text-sm font-mono text-primary tracking-wider">SYSTEMS ONLINE</span>
-            </motion.div>
-
-            <motion.h1 
-              className="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 text-white tracking-tight"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <EditableText id="hero-headline-1" defaultContent="We Don't Guess." as="span" />
-              <br />
-              <motion.span 
-                className="relative inline-block"
-                animate={{ 
-                  textShadow: [
-                    "0 0 0px rgba(59,130,246,0)",
-                    "0 0 30px rgba(59,130,246,0.5)",
-                    "0 0 0px rgba(59,130,246,0)"
-                  ]
-                }}
-                transition={{ duration: 3, repeat: Infinity }}
-              >
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-secondary">
-                  <EditableText id="hero-headline-2" defaultContent="We Generate Leads." as="span" />
-                </span>
-              </motion.span>
-            </motion.h1>
-            
-            <motion.div 
-              className="text-xl md:text-2xl text-muted-foreground mb-6 leading-relaxed max-w-3xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <EditableText 
-                id="hero-subheadline" 
-                defaultContent="Proven lead generation systems refined over decades—so growth isn't a gamble." 
-              />
-            </motion.div>
-            
-            <motion.div 
-              className="text-lg text-muted-foreground/80 mb-12 max-w-2xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
-              <EditableText 
-                id="hero-support" 
-                defaultContent="From the early days of digital marketing to today's AI-powered future, we help businesses move forward—confidently." 
-              />
-            </motion.div>
-            
-            <motion.div 
-              className="flex flex-wrap justify-center gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-            >
+            <EditableText 
+              id="hero-subheadline" 
+              defaultContent="Proven lead generation systems refined over decades—so growth isn't a gamble." 
+            />
+          </motion.div>
+          
+          {/* Support text */}
+          <motion.div 
+            className="text-lg text-muted-foreground/80 mb-12 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.8 }}
+          >
+            <EditableText 
+              id="hero-support" 
+              defaultContent="From the early days of digital marketing to today's AI-powered future, we help businesses move forward—confidently." 
+            />
+          </motion.div>
+          
+          {/* CTA Buttons with stagger */}
+          <motion.div 
+            className="flex flex-wrap justify-center gap-4"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 2 }}
+          >
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
               <Button 
                 size="lg" 
                 className="relative bg-secondary hover:bg-secondary text-white h-14 px-8 text-lg rounded-none overflow-hidden group"
@@ -257,16 +293,23 @@ export function Hero() {
               >
                 <a href="#how-we-work">
                   <span className="relative z-10 flex items-center">
-                    See How We Work <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                    See How We Work 
+                    <motion.span
+                      animate={{ x: [0, 5, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </motion.span>
                   </span>
                   <motion.div 
-                    className="absolute inset-0 bg-gradient-to-r from-secondary via-orange-400 to-secondary"
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                     animate={{ x: ["-100%", "100%"] }}
-                    transition={{ duration: 3, repeat: Infinity }}
-                    style={{ opacity: 0.3 }}
+                    transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
                   />
                 </a>
               </Button>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
               <Button 
                 variant="outline" 
                 size="lg" 
@@ -274,7 +317,13 @@ export function Hero() {
                 asChild
               >
                 <Link href="/initiate">
-                  <Play className="w-4 h-4 mr-2" /> Talk to an Expert
+                  <motion.span
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Play className="w-4 h-4 mr-2" />
+                  </motion.span>
+                  Talk to an Expert
                 </Link>
               </Button>
             </motion.div>
