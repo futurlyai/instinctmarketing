@@ -10,7 +10,7 @@ export function Navbar() {
   const [location, setLocation] = useLocation();
 
   const links = [
-    { href: "/#how-we-work", label: "Systems" },
+    { href: "/systems", label: "Systems" },
     { href: "/vision", label: "Vision" },
     { href: "/about", label: "About Us" },
   ];
