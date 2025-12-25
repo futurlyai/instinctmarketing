@@ -6,7 +6,6 @@ import { AiPositioning } from "@/components/sections/ai-positioning";
 import { Experience } from "@/components/sections/experience";
 import { DesignedToConvert } from "@/components/sections/designed-to-convert";
 import { LongTermSuccess } from "@/components/sections/long-term-success";
-import { Team } from "@/components/sections/team";
 import { Danger } from "@/components/sections/danger";
 import { FinalClose } from "@/components/sections/final-close";
 import { Contact } from "@/components/sections/contact";
@@ -26,7 +25,6 @@ export default function Home() {
         <Experience />
         <DesignedToConvert />
         <LongTermSuccess />
-        <Team />
         <Danger />
         <FinalClose />
         <Contact />
