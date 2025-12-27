@@ -1,7 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { motion } from "framer-motion";
 
 const team = [
   {
@@ -10,14 +7,19 @@ const team = [
     role: "Founder & CEO",
     initials: "BB",
     color: "from-primary to-blue-600",
-    shortBio: "Three decades building marketing systems that turn demand into revenue.",
-    fullBio: `Bill Broadbent has spent over 30 years at the intersection of marketing and technology. He founded Instinct Marketing with a simple belief: that sustainable business growth comes from systems, not shortcuts.
-
-Before the term "digital marketing" even existed, Bill was building lead generation systems that connected businesses with their ideal customers. He recognized early that the internet would fundamentally change how companies compete—and positioned himself and his clients to take advantage of that shift.
-
-Over the decades, Bill has helped hundreds of businesses across multiple industries build marketing engines that deliver predictable, scalable results. His approach combines old-school business fundamentals with cutting-edge technology, creating strategies that aren't just trendy—they're built to last.
-
-Today, Bill leads Instinct Marketing's vision and strategy, ensuring that every client benefits from the lessons learned across thousands of campaigns and decades of market evolution.`,
+    bio: [
+      "Bill Broadbent has been building revenue-focused marketing systems for more than three decades—long before \"digital marketing\" became an industry.",
+      "He began his career in direct response marketing, working across TV, radio, and direct mail, where performance wasn't measured in impressions—but in sales. That foundation shaped his entire approach to marketing: results first, always.",
+      "In the mid-1990s, Bill was among the earliest marketers buying ads online, experimenting with digital channels when most businesses were still skeptical of the internet's role in growth. Around the same time, he began building custom CRM systems to track leads, attribution, and sales outcomes—years before CRM software became mainstream.",
+      "In 2002, Bill founded Instinct Marketing, recognizing that marketing was entering a new era—one where technology, data, and automation would determine who scaled and who stalled.",
+    ],
+    highlights: [
+      "Generated millions of leads for businesses across industries",
+      "Built and refined integrated CRM and lead tracking systems",
+      "Continuously adapted through major shifts—desktop to mobile, manual to automation, and now AI-powered systems",
+      "Helped long-term clients grow by focusing on what actually converts",
+    ],
+    closing: "For businesses navigating an increasingly complex, AI-driven landscape, Bill brings something rare: experience, clarity, and a track record of adaptation that spans decades.",
   },
   {
     id: "brian",
@@ -25,14 +27,19 @@ Today, Bill leads Instinct Marketing's vision and strategy, ensuring that every 
     role: "Chief Operating Officer",
     initials: "BB",
     color: "from-secondary to-orange-600",
-    shortBio: "Institutional-grade analytics applied to performance marketing.",
-    fullBio: `Brian Broadbent brings a unique perspective to marketing operations—one shaped by years in institutional finance and data-driven decision making.
-
-After spending time in environments where precision and accountability were non-negotiable, Brian joined Instinct Marketing to apply those same standards to digital marketing. His focus: turning marketing from a cost center into a predictable growth engine.
-
-Brian oversees the operational side of Instinct Marketing, ensuring that campaigns run smoothly, data is interpreted correctly, and clients always know exactly what's working. He's built internal systems that track performance with the rigor of a trading desk—because when real money is on the line, guesswork isn't acceptable.
-
-His background in analytics means nothing gets past him. If a number looks off, he finds out why. If a system can be optimized, he makes it happen. Under his leadership, Instinct Marketing operates with the kind of accountability most agencies talk about but rarely deliver.`,
+    bio: [
+      "Brian Broadbent brings institutional-level financial discipline to performance marketing.",
+      "With a background in finance, an MBA from University of Texas McCombs School of Business, and having completed Level III of the CFA program, Brian began his career in the capital markets, working in highly quantitative environments at firms such as Deutsche Bank, Goldman Sachs and Highland Capital.",
+      "Where others see media buying as creative experimentation, Brian applies the same analytical rigor used to manage large portfolios—focusing on probabilities, capital allocation, and measurable returns. Early on, he recognized the opportunity to connect financial analysis, data modeling, and performance marketing into a single, accountable system.",
+      "At Instinct Marketing, Brian oversees media buying and performance optimization, managing more than $100 million in cumulative ad spend and driving the generation of millions of leads, primarily across Google's advertising ecosystem.",
+    ],
+    highlights: [
+      "Advanced attribution and lead scoring systems",
+      "Dynamic campaign structures designed for efficiency at scale",
+      "Every campaign treated like a portfolio with data-driven optimization",
+      "Institutional financial discipline applied to marketing execution",
+    ],
+    closing: "Brian's focus isn't traffic for traffic's sake—it's outcomes. Every dollar spent is intentional, accountable, and aligned with sustainable growth.",
   },
   {
     id: "yung",
@@ -40,14 +47,19 @@ His background in analytics means nothing gets past him. If a number looks off, 
     role: "Chief Technology Officer",
     initials: "YS",
     color: "from-green-500 to-emerald-600",
-    shortBio: "Architect of the systems that turn marketing data into reliable growth.",
-    fullBio: `Yung-Yao Shen is the technical backbone of Instinct Marketing. As CTO, he designs and maintains the infrastructure that makes modern marketing automation possible.
-
-With deep expertise in software development, data architecture, and AI integration, Yung-Yao builds the systems that allow Instinct Marketing to deliver at scale. From custom tracking solutions to automated lead nurturing pipelines, he ensures that technology serves strategy—not the other way around.
-
-Yung-Yao is particularly focused on the practical application of artificial intelligence in marketing. While many companies are still figuring out how to use AI, he's already built tools that automate routine tasks, improve targeting accuracy, and give clients a measurable edge.
-
-His philosophy is simple: technology should make marketing more effective, not more complicated. Every system he builds is designed to be robust, scalable, and most importantly—useful.`,
+    bio: [
+      "Yung-Yao Shen is the architectural backbone behind Instinct Marketing's technology and data infrastructure.",
+      "He joined Instinct in 2006 after working in IT consultancy roles with organizations such as Cisco Systems and Interloper, where he designed and implemented advanced, scalable systems. Early in his career, Yung-Yao led the development of a dynamic e-commerce platform that replaced a static legacy system—fundamentally changing the business model and significantly increasing revenue.",
+      "At Instinct Marketing, Yung-Yao has spent nearly two decades designing, building, and refining the technology that powers performance at scale.",
+      "He holds a Master's degree in Computer Science from the University of Texas at Arlington and a Master's degree in Mathematics from the University of Texas at Austin, combining deep technical knowledge with rigorous analytical thinking.",
+    ],
+    highlights: [
+      "Sophisticated lead tracking and attribution systems",
+      "Click-to-dial and SMS communication workflows",
+      "Real-time data visibility and reporting",
+      "Actionable measurement connecting marketing to outcomes",
+    ],
+    closing: "Yung-Yao's systems are engineered for stability, precision, and longevity. He ensures the technology behind Instinct's marketing systems doesn't just function—it performs, endures, and measures what matters.",
   },
   {
     id: "angelina",
@@ -55,28 +67,30 @@ His philosophy is simple: technology should make marketing more effective, not m
     role: "Creative Director",
     initials: "AW",
     color: "from-purple-500 to-pink-600",
-    shortBio: "A new generation of creative—fluent in platforms, focused on outcomes.",
-    fullBio: `Angelina Widmoser represents the next generation of marketing creative—one that's grown up alongside the platforms that now dominate attention.
-
-As Creative Director, Angelina leads the visual and messaging strategy for Instinct Marketing clients. But unlike traditional creatives, her work is always grounded in performance. Every design decision, every headline, every visual element is evaluated by one standard: does it convert?
-
-Angelina brings deep fluency in modern platforms—from social media to landing pages to email design. She understands how people actually consume content today, and she crafts creative that meets them where they are.
-
-Her approach bridges the gap between art and analytics. She believes that creative work can be both beautiful and effective—and she proves it with every project. Under her direction, Instinct Marketing's creative output doesn't just look good. It delivers results.`,
+    bio: [
+      "Angelina Widmoser represents the next generation of creative leadership—one that grew up inside the platforms modern marketing is built on.",
+      "With a combined social following of over 250,000, Angelina has firsthand experience building audiences, shaping brand identity, and creating content that doesn't just get attention—but drives engagement and action. She understands how people actually consume content today, because she's lived it in real time.",
+      "At Instinct Marketing, Angelina bridges creative storytelling and conversion-focused design. Her work is informed by platform-native behavior, visual culture, and performance data—ensuring creative assets aren't just visually compelling, but strategically aligned with measurable outcomes.",
+    ],
+    highlights: [
+      "250,000+ combined social following",
+      "Platform-native content strategy",
+      "Conversion-focused creative design",
+      "Bridge between storytelling and performance",
+    ],
+    closing: "Angelina brings a creator's intuition, a marketer's discipline, and a deep understanding of how modern audiences move from awareness to action.",
   },
 ];
 
 export function Team() {
-  const [selectedMember, setSelectedMember] = useState<typeof team[0] | null>(null);
-
   return (
-    <section id="team" className="py-20">
-      <div className="container px-6 mx-auto max-w-5xl">
+    <section id="team" className="py-16">
+      <div className="container px-6 mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white">
             Experience Where It Matters.{" "}
@@ -87,86 +101,61 @@ export function Team() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="space-y-16">
           {team.map((member, index) => (
-            <motion.div
+            <motion.article
               key={member.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.02, y: -4 }}
-              className="glass-card p-6 rounded-lg border border-white/5 hover:border-primary/40 transition-all duration-300 cursor-pointer group relative overflow-hidden"
-              onClick={() => setSelectedMember(member)}
+              className="glass-card p-8 md:p-10 rounded-xl border border-white/10 relative overflow-hidden"
               data-testid={`team-card-${member.id}`}
             >
-              {/* Background gradient accent */}
-              <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${member.color} opacity-10 blur-2xl group-hover:opacity-20 transition-opacity`} />
+              <div className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${member.color} opacity-5 blur-3xl pointer-events-none`} />
               
-              <div className="flex items-start gap-4 relative">
-                {/* Avatar with initials */}
-                <motion.div 
-                  className={`w-14 h-14 rounded-lg bg-gradient-to-br ${member.color} flex items-center justify-center flex-shrink-0`}
-                  whileHover={{ rotate: [0, -5, 5, 0] }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <span className="font-display font-bold text-white text-lg">
+              <header className="flex items-center gap-5 mb-6 pb-6 border-b border-white/10">
+                <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${member.color} flex items-center justify-center flex-shrink-0 shadow-lg`}>
+                  <span className="font-display font-bold text-white text-xl">
                     {member.initials}
                   </span>
-                </motion.div>
-                
-                <div className="flex-1">
-                  <h3 className="font-display text-xl font-bold text-white mb-1">
+                </div>
+                <div>
+                  <h3 className="font-display text-2xl md:text-3xl font-bold text-white">
                     {member.name}
                   </h3>
-                  <p className="text-primary font-mono text-xs tracking-wider uppercase mb-3">
+                  <p className="text-primary font-mono text-sm tracking-wider uppercase mt-1">
                     {member.role}
                   </p>
-                  <p className="text-muted-foreground text-sm mb-3">
-                    {member.shortBio}
-                  </p>
-                  <span className="inline-flex items-center text-primary text-sm group-hover:gap-2 transition-all">
-                    Learn More <ArrowRight className="w-4 h-4 ml-1 group-hover:ml-2 transition-all" />
-                  </span>
                 </div>
+              </header>
+
+              <div className="space-y-4 mb-6">
+                {member.bio.map((paragraph, i) => (
+                  <p key={i} className="text-white/80 leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
-            </motion.div>
+
+              <div className="bg-white/5 rounded-lg p-5 mb-6">
+                <ul className="grid md:grid-cols-2 gap-3">
+                  {member.highlights.map((highlight, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm">
+                      <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-br ${member.color} mt-2 flex-shrink-0`} />
+                      <span className="text-white/70">{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="text-primary/90 italic border-l-2 border-primary/40 pl-4">
+                {member.closing}
+              </p>
+            </motion.article>
           ))}
         </div>
       </div>
-
-      <AnimatePresence>
-        <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
-          <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-xl border-white/10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-            >
-              <DialogHeader>
-                <div className="flex items-center gap-4 mb-2">
-                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${selectedMember?.color} flex items-center justify-center`}>
-                    <span className="font-display font-bold text-white">
-                      {selectedMember?.initials}
-                    </span>
-                  </div>
-                  <div>
-                    <DialogTitle className="font-display text-2xl font-bold text-white">
-                      {selectedMember?.name}
-                    </DialogTitle>
-                    <p className="text-primary font-mono text-xs tracking-wider uppercase">
-                      {selectedMember?.role}
-                    </p>
-                  </div>
-                </div>
-              </DialogHeader>
-              <div className="mt-4 text-muted-foreground leading-relaxed whitespace-pre-line text-sm">
-                {selectedMember?.fullBio}
-              </div>
-            </motion.div>
-          </DialogContent>
-        </Dialog>
-      </AnimatePresence>
     </section>
   );
 }
