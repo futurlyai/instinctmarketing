@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import experienceImg from "@assets/generated_images/futuristic_marketing_analytics_dashboard.png";
+import experienceImg from "@assets/notassmartasyou_82330_A_futuristic_digital_security_concept_f__1767058741483.png";
 
 const shifts = [
   "From print and desktop websites",
