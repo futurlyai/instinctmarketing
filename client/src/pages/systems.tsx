@@ -3,6 +3,7 @@ import { Seo } from "@/components/layout/seo";
 import { Contact } from "@/components/sections/contact";
 import { motion } from "framer-motion";
 import { CheckCircle, Zap, Target, TrendingUp, BarChart3, Cog, Users, Shield } from "lucide-react";
+import heroImg from "@assets/DALL·E_2025-05-06_18.20.12_-_A_minimalist_and_realistic_futur_1767058921288.webp";
 
 const systems = [
   {
@@ -49,20 +50,26 @@ export default function Systems() {
       <Navbar />
       <main className="pt-20">
         {/* Hero */}
-        <section className="py-24 relative overflow-hidden">
-          <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] pointer-events-none" />
+        <section className="relative overflow-hidden min-h-[60vh] flex items-center justify-center">
+          <div className="absolute inset-0">
+            <img 
+              src={heroImg} 
+              alt="Futuristic cityscape" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
+          </div>
           
-          <div className="container px-6 mx-auto text-center relative z-10">
+          <div className="container px-6 mx-auto text-center relative z-10 py-24">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h1 className="font-display text-5xl md:text-7xl font-bold mb-6 text-white">
-                OUR <span className="text-primary">SYSTEMS</span>
+              <h1 className="font-display text-6xl md:text-8xl font-bold mb-6 text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]">
+                OUR <span className="text-primary drop-shadow-[0_0_30px_hsl(var(--primary))]">SYSTEMS</span>
               </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+              <p className="text-xl md:text-2xl text-white max-w-2xl mx-auto mb-8 drop-shadow-lg">
                 We build marketing systems, not campaigns. The difference? Systems compound. Campaigns end.
               </p>
             </motion.div>
