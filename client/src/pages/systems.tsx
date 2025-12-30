@@ -2,9 +2,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Seo } from "@/components/layout/seo";
 import { Contact } from "@/components/sections/contact";
 import { motion } from "framer-motion";
-import { CheckCircle, Zap, Target, BarChart3, Cog } from "lucide-react";
-import analyticsImg from "@assets/stock_images/marketing_analytics__6fe8b029.jpg";
-import techImg from "@assets/stock_images/futuristic_technolog_12615476.jpg";
+import { CheckCircle, Zap, Target, TrendingUp, BarChart3, Cog, Users, Shield } from "lucide-react";
 
 const systems = [
   {
@@ -71,24 +69,6 @@ export default function Systems() {
           </div>
         </section>
 
-        {/* Featured Image */}
-        <section className="pb-16">
-          <div className="container px-6 mx-auto max-w-5xl">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden border border-white/10"
-            >
-              <img 
-                src={analyticsImg} 
-                alt="Marketing analytics dashboard" 
-                className="w-full h-64 md:h-96 object-cover"
-              />
-            </motion.div>
-          </div>
-        </section>
-
         {/* Systems Grid */}
         <section className="py-20 bg-black/40">
           <div className="container px-6 mx-auto max-w-6xl">
@@ -144,63 +124,46 @@ export default function Systems() {
           </div>
         </section>
 
-        {/* Process with Image */}
+        {/* Process */}
         <section className="py-20">
-          <div className="container px-6 mx-auto max-w-6xl">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
+          <div className="container px-6 mx-auto max-w-5xl">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white">
+                How We <span className="text-primary">Work</span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                A proven process refined over decades of building growth systems.
+              </p>
+            </motion.div>
+
+            <div className="space-y-6">
+              {process.map((item, index) => (
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  className="mb-12"
+                  transition={{ delay: index * 0.1 }}
+                  className="flex gap-6 items-start group"
                 >
-                  <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white">
-                    How We <span className="text-primary">Work</span>
-                  </h2>
-                  <p className="text-lg text-muted-foreground">
-                    A proven process refined over decades of building growth systems.
-                  </p>
+                  <div className="flex-shrink-0 w-16 h-16 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-display font-bold text-white text-xl group-hover:scale-110 transition-transform">
+                    {item.step}
+                  </div>
+                  <div className="flex-1 pt-2">
+                    <h3 className="font-display text-xl font-bold text-white mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-muted-foreground">
+                      {item.desc}
+                    </p>
+                  </div>
                 </motion.div>
-
-                <div className="space-y-6">
-                  {process.map((item, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex gap-4 items-start group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-display font-bold text-white text-sm group-hover:scale-110 transition-transform">
-                        {item.step}
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-display text-lg font-bold text-white mb-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-muted-foreground text-sm">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="rounded-2xl overflow-hidden border border-white/10"
-              >
-                <img 
-                  src={techImg} 
-                  alt="Futuristic technology" 
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
+              ))}
             </div>
           </div>
         </section>
