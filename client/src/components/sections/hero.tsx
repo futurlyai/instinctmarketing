@@ -7,13 +7,13 @@ import { useEffect, useState, useRef } from "react";
 
 function ParticleNetwork() {
   const [particles] = useState(() => 
-    Array.from({ length: 35 }, (_, i) => ({
+    Array.from({ length: 60 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      vx: (Math.random() - 0.5) * 0.03,
-      vy: (Math.random() - 0.5) * 0.03,
-      size: Math.random() * 3 + 1,
+      vx: (Math.random() - 0.5) * 0.08,
+      vy: (Math.random() - 0.5) * 0.08,
+      size: Math.random() * 4 + 2,
     }))
   );
 
@@ -28,7 +28,7 @@ function ParticleNetwork() {
         if (newY < 0 || newY > 100) particles[i].vy *= -1;
         return { x: Math.max(0, Math.min(100, newX)), y: Math.max(0, Math.min(100, newY)) };
       }));
-    }, 50);
+    }, 30);
     return () => clearInterval(interval);
   }, [particles]);
 
@@ -37,8 +37,8 @@ function ParticleNetwork() {
     positions.forEach((p2, j) => {
       if (i < j) {
         const dist = Math.sqrt((p1.x - p2.x) ** 2 + (p1.y - p2.y) ** 2);
-        if (dist < 20) {
-          connections.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, opacity: 1 - dist / 20 });
+        if (dist < 25) {
+          connections.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, opacity: 1 - dist / 25 });
         }
       }
     });
@@ -46,17 +46,17 @@ function ParticleNetwork() {
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <svg className="w-full h-full">
+      <svg className="w-full h-full" style={{ filter: "drop-shadow(0 0 8px hsl(var(--primary)))" }}>
         {connections.map((conn, i) => (
           <motion.line
             key={i}
             x1={`${conn.x1}%`} y1={`${conn.y1}%`}
             x2={`${conn.x2}%`} y2={`${conn.y2}%`}
             stroke="hsl(var(--primary))"
-            strokeWidth="0.5"
+            strokeWidth="1"
             initial={{ opacity: 0 }}
-            animate={{ opacity: conn.opacity * 0.4 }}
-            transition={{ duration: 0.3 }}
+            animate={{ opacity: conn.opacity * 0.7 }}
+            transition={{ duration: 0.2 }}
           />
         ))}
         {positions.map((pos, i) => (
@@ -66,13 +66,13 @@ function ParticleNetwork() {
             r={particles[i].size}
             fill="hsl(var(--primary))"
             animate={{ 
-              opacity: [0.4, 0.8, 0.4],
-              scale: [1, 1.2, 1],
+              opacity: [0.6, 1, 0.6],
+              scale: [1, 1.5, 1],
             }}
             transition={{ 
-              duration: 2 + Math.random() * 2, 
+              duration: 1.5 + Math.random() * 1.5, 
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: Math.random() * 1,
             }}
           />
         ))}
@@ -85,34 +85,52 @@ function FloatingOrbs() {
   return (
     <>
       <motion.div 
-        className="absolute w-[600px] h-[600px] rounded-full pointer-events-none"
+        className="absolute w-[800px] h-[800px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, hsla(var(--primary), 0.2) 0%, transparent 70%)",
-          top: "10%",
-          left: "20%",
+          background: "radial-gradient(circle, hsla(var(--primary), 0.35) 0%, transparent 60%)",
+          top: "5%",
+          left: "10%",
+          filter: "blur(40px)",
         }}
         animate={{ 
-          x: [0, 100, 0], 
-          y: [0, -60, 0],
-          scale: [1, 1.3, 1],
-          opacity: [0.5, 0.8, 0.5],
+          x: [0, 150, 0], 
+          y: [0, -100, 0],
+          scale: [1, 1.5, 1],
+          opacity: [0.6, 1, 0.6],
         }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div 
-        className="absolute w-[500px] h-[500px] rounded-full pointer-events-none"
+        className="absolute w-[700px] h-[700px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, hsla(var(--secondary), 0.2) 0%, transparent 70%)",
-          bottom: "10%",
-          right: "20%",
+          background: "radial-gradient(circle, hsla(var(--secondary), 0.35) 0%, transparent 60%)",
+          bottom: "5%",
+          right: "10%",
+          filter: "blur(40px)",
         }}
         animate={{ 
-          x: [0, -80, 0], 
-          y: [0, 50, 0],
-          scale: [1, 1.4, 1],
-          opacity: [0.5, 0.8, 0.5],
+          x: [0, -120, 0], 
+          y: [0, 80, 0],
+          scale: [1, 1.6, 1],
+          opacity: [0.6, 1, 0.6],
         }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div 
+        className="absolute w-[400px] h-[400px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, hsla(var(--primary), 0.25) 0%, transparent 70%)",
+          top: "40%",
+          right: "30%",
+          filter: "blur(30px)",
+        }}
+        animate={{ 
+          x: [0, 80, -40, 0], 
+          y: [0, -40, 60, 0],
+          scale: [1, 1.3, 0.9, 1],
+          opacity: [0.4, 0.8, 0.5, 0.4],
+        }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
     </>
   );
@@ -143,19 +161,19 @@ function AnimatedText({ text, className, delay = 0 }: { text: string; className?
 function PulsingRing() {
   return (
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-      {[1, 2, 3].map((ring) => (
+      {[1, 2, 3, 4, 5].map((ring) => (
         <motion.div
           key={ring}
-          className="absolute rounded-full border border-primary/20"
-          style={{ width: "40%", height: "40%" }}
+          className="absolute rounded-full border-2 border-primary/40"
+          style={{ width: "30%", height: "30%", boxShadow: "0 0 20px hsl(var(--primary) / 0.3)" }}
           animate={{
-            scale: [1, 2.5, 3],
-            opacity: [0.3, 0.1, 0],
+            scale: [1, 3, 4],
+            opacity: [0.5, 0.2, 0],
           }}
           transition={{
-            duration: 4,
+            duration: 3,
             repeat: Infinity,
-            delay: ring * 1.2,
+            delay: ring * 0.8,
             ease: "easeOut",
           }}
         />
