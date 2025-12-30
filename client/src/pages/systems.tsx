@@ -3,6 +3,7 @@ import { Seo } from "@/components/layout/seo";
 import { Contact } from "@/components/sections/contact";
 import { motion } from "framer-motion";
 import { CheckCircle, Zap, Target, TrendingUp, BarChart3, Cog, Users, Shield } from "lucide-react";
+import channelsImg from "@assets/notassmartasyou_82330_An_interface_showing_phone_email_SMS_ch__1767059126651.png";
 
 const systems = [
   {
@@ -124,8 +125,55 @@ export default function Systems() {
           </div>
         </section>
 
-        {/* Process */}
+        {/* Multi-Channel Section */}
         <section className="py-20">
+          <div className="container px-6 mx-auto max-w-6xl">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="relative"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-2xl blur-3xl" />
+                <img 
+                  src={channelsImg} 
+                  alt="Multi-channel communication" 
+                  className="relative rounded-2xl shadow-2xl border border-white/10"
+                />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-white">
+                  Connected <span className="text-secondary">Everywhere</span>
+                </h2>
+                <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                  Your leads don't live on one channel. Neither should your follow-up. We build integrated systems that reach prospects through phone, email, SMS, and more—automatically.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-3 text-white">
+                    <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0" />
+                    Automated multi-channel sequences
+                  </li>
+                  <li className="flex items-center gap-3 text-white">
+                    <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0" />
+                    Behavior-triggered messaging
+                  </li>
+                  <li className="flex items-center gap-3 text-white">
+                    <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0" />
+                    Real-time lead notifications
+                  </li>
+                </ul>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section className="py-20 bg-black/40">
           <div className="container px-6 mx-auto max-w-5xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
