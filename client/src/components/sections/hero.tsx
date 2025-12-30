@@ -223,17 +223,18 @@ export function Hero() {
           </motion.div>
 
           {/* Main Headline with letter-by-letter animation */}
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 text-white tracking-tight">
-            <AnimatedText text="We Don't Guess." delay={0.4} />
-            <br />
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 text-white tracking-tight">
+            <span className="block">
+              <AnimatedText text="We Don't Guess." delay={0.4} />
+            </span>
             <motion.span 
-              className="relative inline-block"
+              className="relative inline-block mt-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
               <motion.span
-                className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-secondary"
+                className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-secondary block"
                 animate={{ 
                   backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
                 }}
@@ -243,7 +244,7 @@ export function Hero() {
                 <AnimatedText text="We Generate Leads." delay={0.9} />
               </motion.span>
               <motion.span
-                className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"
+                className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary rounded-full hidden sm:block"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ delay: 1.8, duration: 0.8, ease: "easeOut" }}
