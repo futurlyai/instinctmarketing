@@ -12,6 +12,7 @@ import Vision from "@/pages/vision";
 import Initiate from "@/pages/initiate";
 import Systems from "@/pages/systems";
 import Privacy from "@/pages/privacy";
+import Terms from "@/pages/terms";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/systems" component={Systems} />
       <Route path="/initiate" component={Initiate} />
       <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route component={NotFound} />
     </Switch>
   );
